@@ -9,7 +9,7 @@ Kurssi on tarkoitus aloittaa 21.4. (ke illat) ja jatkua ehkä vappuun asti, ehk�
 ### Kurssin alustava runko
 
 |||
-|---|---|---|
+|---|---|
 |0.|[Kehitysympäristön pystytys](FI 0.md)|
 ||Ennen kurssin alkua jokaisella tulisi olla sopiva tietokone, materiaalissa kuvatut komentorivityökalut (mm. Node, `npm`, `firebase` CLI) asennettuna, sekä Firebase-tili avattuna ja sillä yksi projekti luotuna.|
 |1.|[0:sta täyteen vauhtiin](FI 1.md)|
