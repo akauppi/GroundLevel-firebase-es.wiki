@@ -4,7 +4,7 @@
 
 Hacklab Helsinki kevään 2021 `#web-kehitys` -kurssin sivu.
 
-Kurssi on tarkoitus aloittaa 21.4. (ke illat) ja jatkua ehkä vappuun asti, ehkä pari kertaa yli.
+Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua ehkä vappuun asti, ehkä pari kertaa yli.
 
 ### Kurssin alustava runko
 
@@ -27,4 +27,4 @@ Kurssi on tarkoitus aloittaa 21.4. (ke illat) ja jatkua ehkä vappuun asti, ehk�
 |7.|Loppusuora: CI/CD|
 ||Toistemme sovelluksiin tutustumista / käyttöä. Testauksen automatisointi; toimituksen automatisointi (Google Build)|
 
-Kukin kerta on 2,5h 
+Kukin kerta on 2,5h (18.00 .. ~20.30).

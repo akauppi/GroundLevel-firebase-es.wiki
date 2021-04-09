@@ -2,7 +2,7 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 # 0. Kehitysympäristön pystytys
 
-![sirkusteltta](images/wikimedia/Cirque_Joseph_Bouglione_à_Massy_le_9_avril_2017_-_4.jpg)
+![sirkusteltta](images/wikimedia/Cirque_Joseph_Bouglione_%e0_Massy_le_9_avril_2017_-_4.jpg)
 
 Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
@@ -18,11 +18,11 @@ Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
 - Bash-ohjelmointialustan
 
-   <image src=".images/linux.png" width=100 />
+   <image src="images/linux.png" width=100 />
    
    Mikä vain Linux käynee (ei ole testattu).
    
-   <image src=".images/win10-ubuntu.png" width=100 />
+   <image src="images/win10-ubuntu.png" width=100 />
    
    Windowsille kannattaa asentaa WSL2 ja siihen esim. Ubuntu 20.04 LTS. [Ohjeet englanniksi](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Microsoft)
    
@@ -33,7 +33,7 @@ Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
    >Tarvitsemme bash:ia, koska vaikka projekti on npm-vetoinen (ja npm löytyy Windowsille suoraan), käännöksissä jne. käytetään Unix-työkaluja ja skriptejä siellä täällä. Toisaalta myös Microsoft itse suosittelee Linux on Windows -ratkaisua veppikehitykseen.
 
-   <image src=".images/brew.png" width=90 />
+   <image src="images/brew.png" width=90 />
    
 	Macin käyttäjille [HomeBrew](https://brew.sh):n asennus on aika välttämätön.
 
@@ -122,13 +122,13 @@ Noden *parilliset* versiot (12, 14, ...) ovat stabiileja ja tarkoitettu tuotanto
 
 Kurssille käy mikä tahansa 14.3 -versiota uudempi. Tällä hetkellä (huhtik. 2021) Node tarjoaa:
 
->![node-versiot veppisivulla](.images/node-versions.png)
+>![node-versiot veppisivulla](images/node-versions.png)
 
 Valitse jompi kumpi noista.
 
 Huom. Useat ohjeet Internetissä suosittelevat `nvm`-työkalun asennusta. Se mahdollistaa samanaikaisesti *useiden* eri node-versioiden hallinnan. Tällä kurssilla emme kuitenkaan tarvitse sitä, joten - ellei sinulla jo ole `nvm` käytössä - asenna pelkkä Node haluamastasi versiosta.
 
-<image src=".images/win10-ubuntu.png" width=100 />
+<image src="images/win10-ubuntu.png" width=100 />
 
 Microsoftin ohjeet suosittelevat WSL2:n ja `nvm`:n käyttöä, mutta kurssille riittää pelkän tietyn Node-version asennus. Voit joko edetä heidän WSL2-ohjeiden mukaan tai tehdä pelkän Node-asennuksen Linux-kohdan ohjeita seuraten.
 
@@ -136,7 +136,7 @@ Microsoftin ohjeet suosittelevat WSL2:n ja `nvm`:n käyttöä, mutta kurssille r
   - [Set up your Node.js development environment with WSL 2](https://docs.microsoft.com/en-us/windows/nodejs/setup-on-wsl2) (Microsoft, heinäk. 2020)
 
 
-<image src=".images/linux.png" width=100 />
+<image src="images/linux.png" width=100 />
 
 [Nodesource instructions](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions):
 
@@ -148,7 +148,7 @@ $ sudo apt-get install -y nodejs
 >Tuo komento noutaa verkosta paketin ja asentaa sen juurikäyttäjänä. Tavallaan arveluttavaa, mutta de facto -tapa Node.js:n asentamiseen.
 
 
-<image src=".images/brew.png" width=90 />
+<image src="images/brew.png" width=90 />
 
 ```
 $ brew install node
