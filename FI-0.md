@@ -2,7 +2,7 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 # 0. Kehitysympäristön pystytys
 
-![sirkusteltta](images/wikimedia/Cirque_Joseph_Bouglione_à_Massy_le_9_avril_2017_-_4.jpg)
+![sirkusteltta](images/wikimedia/Cirque_Joseph_Bouglione_a_Massy_le_9_avril_2017_-_4.jpg)
 
 Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
