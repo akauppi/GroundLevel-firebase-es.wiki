@@ -211,6 +211,6 @@ Esimerkkejä editoreista:
 
 ---
 
-<p align=right>Seuraavaksi: [Firebase:n asennus](FI%200.1-firebase.md)
+<p align=right>Seuraavaksi: <a href="FI%200.1-firebase.md">Firebase:n asennus</a></p>
 
 <small>Kuvat: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)</small>

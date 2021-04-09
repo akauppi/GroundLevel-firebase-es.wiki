@@ -39,3 +39,23 @@ Since images in `.images/` don't work, but `images` does, would it be possible t
 
 That way, we can make eg. an `.about` folder for notes between the documentation editors, guidelines etc. - without distracting the online audience.
 
+
+## Having an accent in one's image path (consistent URL path escapes)
+
+For the file (notice a grave `à` in the filename):
+
+```
+images/wikimedia/Cirque_Joseph_Bouglione_à_Massy_le_9_avril_2017_-_4.jpg
+```
+
+..it should be possible to use it, without renaming, with the proper escapes:
+
+```
+<img alt="sirkusteltta" src="images/wikimedia/Cirque_Joseph_Bouglione_%C3%A0_Massy_le_9_avril_2017_-_4.jpg" width=700 />
+```
+
+From: [../FI-0.md](../FI-0.md).
+
+This works on my local Markdown editor, but GitHub wiki doesn't find an image with such a path.
+
+This can mean that *any* non-English characters might not work. Since there is a standard for these things, wouldn't it be nice that French, Spanish, Nordic, and Asian people could simply use our own language without 7-bit ASCII:fying it.
