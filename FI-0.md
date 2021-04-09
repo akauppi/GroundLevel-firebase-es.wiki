@@ -18,8 +18,8 @@ Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
 - Bash-ohjelmointialustan
 
-   ![](images/linux-w100.png)
-   <image alt="l" src="images/linux.png" width=100 />
+   ![](images/linux.w100.png)
+   <image src="images/linux.png" width=100 />
    
    Mikä vain Linux käynee (ei ole testattu).
    
