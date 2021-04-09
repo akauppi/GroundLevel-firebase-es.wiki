@@ -2,7 +2,7 @@ Edellinen: [0. Kehitysympäristön pystytys](FI-0.md)
 
 # 0.1 Firebase
 
-Firebase on Googlen omistama tuoteperhe, jonka tarkoituksena on tehdä mobiili- ja web-aplikaatioiden kehittämisestä ja operoinnista helppoa.
+Firebase on Googlen omistama tuoteperhe, jonka tarkoituksena on tehdä mobiili- ja web-aplikaatioiden kehittämisestä ja operoinnista helppoa. Alunperin Firebase oli tarkoitettu kännykkäaplikaatioita (Android, iOS) varten. Web tuli mukaan myöhemmin.
 
 Tuotteen keskiössä on autentikointi, joka on integroitu muiden osa-alueiden (tietokannat, talletus) kanssa niin, että asiat toimivat melko saumattomasti yhteen.
 
@@ -10,8 +10,6 @@ Firebase on "serverless"-teknologiaa, eli sovelluskehittäjän ei tarvitse kooda
 
 
 ## Maksaako tämä jotain?
-
-Se vähän vaihtelee.
 
 Jos haluat vain tutustua web-kehitykseen Firebase:a käyttäen, voit luoda Firebase-tunnuksen ilman maksumekanismia (luottokorttia). Firebase kutsuu tätä "Spark"-tasoksi.
 
@@ -59,40 +57,169 @@ Ensiksi: [viralliset ohjeet](https://support.google.com/accounts/answer/27441?hl
 
 
 
-
-
-
-
 ## Firebase-projekti
+
+Paina `Create a project`.
+
+Anna projektillesi nimi.
+
+![](images/firebase-project-naming.png)
+
+Nimen tulee olla *globaalisti ainutkertainen* eli kellään Firebase:n käyttäjällä ei ole samaa projektinimeä, jonka nyt otat.
+
+Nimeä ei voi vaihtaa jälkikäteen, ja se tulee näkyviin sovelluksesi URL:ään (ellet käytä erillistä, omaa domainia). Muuten nimellä ei niin kauheasti ole väliä. Kurssin pitäjän käytäntö (ks. yllä) on liittää kulloinenkin päiväys osaksi projektin nimeä.
+
+Paina `Continue`.
+
+Google koettaa nyt saada sinut hyväksymään Google Analytics:in mukaan otto projektiin. Googlella voi olla syynsä tähän, mutta siitä on web-sovellukselle vähän jos lainkaan hyötyä. Käyttämämme sovelluspohja on laadittu siten, että se *ei tarvitse* Google Analytics:ia.
+
+Mikäli haluat, voit aina jälkikäteen kytkeä analytiikan päälle (tai pois).
+
+Kytke `Enable Google Analytics for this project` pois.
+
+![](images/firebase-project-no-google-analytics.png)
+
+Paina `Create project`.
+
+...Kestää hetken...
+
+![](images/firebase-console-app.png)
+
+Firebase:n osa-alueet ovat tarjolla mobiilisovelluksille (iOS, Android), web-sovelluksille ja Unity-pelikoneistolle ja C++:lle.
+
+Nuolella merkitty ikoni kuvaa Firebasen konsolissa web-sovelluksia.
+
+Seuraavaksi paina sitä, niin luodaan projektissasi sovellus ("app"). Tämä tarvitaan esim. autentikoinnin käyttöä varten.
+
+>Lisätietoa: Osana "appia" voit kertoa Firebase:lle, kuka vastaa käyttäjien yksityisyyden suojasta jne. Mikäli sovelluksessasi ei olisi autentikointia, voisi tämän vaiheen ohittaa.
+>
+>Toisaalta voit jättää tämän vaiheen myös kurssin aikana tehtäväksi. Luultavasti sitä tarvitaan vasta, kun fronttia laitetaan Firebase Hostingin avulla pilveen.
+
+- Anna sovelluksellesi kuvaava nimi (voi muuttaa myöhemmin)
+
+   ![](images/firebase-project-app-naming.png)
+
+- Paina `Register app`
+
+Seuraavaksi Firebase-konsoli näyttää JavaScript-koodia, jonka se pyytää lisäämään sovellukseesi. *Älä tee mitään.* Saat nämä samat tiedot kurssilla toista kautta (Firebase CLI -komentorivityökalun avulla) - ja toisaalta voit aina käydä katsomassa ne myös verkkokonsolista.
+
+Paina `Continue to console`.
+
+Sinulla on nyt projekti ja siinä web-sovellus luotuna. Projekti toimii "Spark"-tasolla.
+
+![](images/firebase-project-summary.png)
+
+Olemme valmiita seuraavaan vaiheeseen, joka on komentorivityökalun asennus.
 
 
 ## Komentorivityökalun asennus
 
+Firebase:n komentorivityökalu eli "Firebase CLI" (Command Line Interface) on npm-paketti, jonka lähdekoodi (MIT-lisenssillä) löytyy netistä:
+
+https://github.com/firebase/firebase-tools
+
+Asennetaan sen viimeisin versio:
+
+```
+$ npm install -g firebase-tools
+```
+
+```
+$ firebase --version
+9.9.0
+```
+
+Työkalua kannattaa silloin tällöin päivittää samaisella komennolla. Toisin kuin esim. Google Cloudin `gcloud`-komento, se ei asiasta mitään muistuta.
+
+Uusimmat versiot ja niiden muutokset löytyvät painamalla GitHub:n oikean reunan `Releases` -tietoja. Esim. [9.9.0](https://github.com/firebase/firebase-tools/releases/tag/v9.9.0)
+
+### Firebase login ja projektin aktivointi
+
+Tehdään vielä yksi asia, ennenkuin ollaan valmiita kurssille.
+
+```
+$ firebase login
+i  Firebase optionally collects CLI usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you.
+
+? Allow Firebase to collect CLI usage and error reporting information? No
+
+Visit this URL on this device to log in:
+https://accounts.google.com/o/oauth2/auth?client_id=56358...-...
+
+Waiting for authentication...
+```
+
+<img src="images/firebase-cli-auth.png" width=300 />
+
+Komento autentikoi sinut selaimen avustuksella. Näin olet antanut `firebase` -komennolle oikeuden toimia *sinuna* - luoda resursseja ja hallita niitä. Nämä resurssit ovat käytännössä Google Cloud Platform:ssa (GCP). Kaikki, mikä Firebase:ssa pyörii toimii Googlen pilvialustalla.
+
+```
+✔  Success! Logged in as sinun@email.com
+```
+
+>Tapa antaa komentorivityökalulle näin laajoja oikeuksia on yleinen - GCP, Amazon ja Azure tekevät samoin.
+>
+>Se ei kuitenkaan tarkoita, että asia olisi ongelmaton. Yrityksissä nämä oikeudet pitäisi pitää mahdollisimman vähissä käsissä. Käytännössä avuksi voidaan ottaa CI/CD, jota käsitellään kurssin viimeisellä kerralla. Siinä kehittäjän ei tarvitse omata oikeuksia pilvijärjestelmien ylläpitoon, vaan pilvi itse laitetaan vastaamaan testauksesta ja tuotantoon viennistä.
+>
+>Tämä on turvallisempi tapa, koska tuotannon oikeudet voidaan pitää hyvin rajoitetulla ihmisjoukolla, rajoittamatta silti kehittäjien nopeutta tehdä muutoksia järjestelmään. Muutokset tapahtuvat versiohallinnan kautta, mistä taas jää parempi jälki kuka teki mitä, milloin ja miksi.
+>
+>Tuollaisessa tapauksessa kannattaa (niiden, joilla on pilven hallinnan salasanat) myös pitää koneella kokonaan eri tilit näihin tarkoituksiin. Mutta tämä kuvaa enemmän sitä lopputilannetta, millaisista asioista kurssin lopulla voidaan keskustella...
 
 
+#### Testataan!
 
+Tarkistetaan vielä, että `firebase` -komento todella toimii. 
 
+```
+$ $ firebase projects:list
+✔ Preparing the list of your Firebase projects
+┌────────────────────────────┬────────────────────────────┬────────────────┬──────────────────────┐
+│ Project Display Name       │ Project ID                 │ Project Number │ Resource Location ID │
+├────────────────────────────┼────────────────────────────┼────────────────┼──────────────────────┤
+│ test-090421                │ test-090421                │ 31454....372   │ [Not specified]      │
+└────────────────────────────┴────────────────────────────┴────────────────┴──────────────────────┘
 
-## Firebase for web
+1 project(s) total.
+```
 
-Alunperin Firebase oli tarkoitettu kännykkäaplikaatioita (Android, iOS) varten. Web tuli mukaan myöhemmin. Nykyisillä teknologioilla on mahdollista tehdä web-sovellus miltei alueelta kuin alueelta (pankki: ok, äänitys: ok, 3D: ok, offline: ok), joten on luontevaa, että Firebase tukee myös sitä.
+Konsolin näyttämä Firebase web-sovelluksen konfiguraatio saadaan esiin komennolla:
 
-Olennaista Firebase:ssä ei välttämättä ole "serverless", tai web-sovellusten tuki, vaan operatiivinen monitorointi, joka mahdollistaa sen, että koko sovelluksen asiat pysyvät yhdessä "mapissa".
+```
+$ firebase --project test-090421 apps:sdkconfig
+✔ Downloading configuration data of your Firebase WEB app
+...
 
-<!-- liikaa
-Sovelluspohjamme mahdollistaa myös operoinnin hoitamisen eri taustajärjestelmillä (niitä on paljon!) mutta aloittelevalle tai yksin sovellusta pyörittävälle on upeaa, että kokonaisuus tulee samalta tiskiltä. Tähän päästään kurssin loppuosassa..
--->
+firebase.initializeApp({
+  "projectId": "test-090421",
+  "appId": "...",
+  "storageBucket": "test-090421.appspot.com",
+  "apiKey": "AIza...MIo",
+  "authDomain": "test-090421.firebaseapp.com",
+  "messagingSenderId": "337...369",
+  "measurementId": "G-YC...4G4"
+});
+```
+
+Siinä kaikki!
+
 
 ## Taustamateriaalia
 
-Firebase:n web-käyttö opitaan kurssin osana, mutta jos haluat tutustua tuotteeseen jo etukäteen, netissä on hyvää (myynti)materiaalia:
+Jos haluat tutustua Firebase:en paremmin jo ennen kurssin aloitusta, netissä on hyvää materiaalia:
 
 - [firebase.google.com](https://firebase.google.com)
 - [Firebase Youtube-kanava](https://www.youtube.com/user/Firebase)
 
-   Etenkin Todd Kerpelman:in ~2018-19 materiaali on erinomaista nautittavaa. Popcornia mukaan ja netti auki! 🍿
+Etenkin Todd Kerpelman:in ~2018-19 Youtube-videot ovat erinomaisia ja hauskoja. Popcornia mukaan ja nettiin mars! 🍿
 
+### HTML, JavaScript jne.
+
+Oletamme, että sinulla on perustiedot web-sivujen perustekniikoista. Näitä voit verestää mm. MDN-sivuilta:
+
+- MDN: [JavaScript](https://developer.mozilla.org/fi/docs/Web/JavaScript) (suomeksi)
+- MDN: [CSS](https://developer.mozilla.org/en-US/docs/Glossary/CSS) (engl.)
+- MDN: [HTML](https://developer.mozilla.org/en-US/docs/Glossary/HTML) (engl.)
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-1.md">1. Täyteen vauhtiin</a></p>
+<p align=right>Seuraavaksi: <a href="FI-1">1. Täyteen vauhtiin</a></p>
