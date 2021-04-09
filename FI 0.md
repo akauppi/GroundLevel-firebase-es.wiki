@@ -49,12 +49,141 @@ Copyright (C) 2007 Free Software Foundation, Inc.
 Versiolla ei niin väliä ole. Bash 3.x lienee kuitenkin hyvä olla.
 
 
+## Integrated Development Environment (IDE)
+
+Kehitysympäristö tarkoittaa editoria, joka osaa:
+
+- näyttää lähdekoodin värillisesti "syntaksikorostettuna" (syntax highlight)
+- näyttää mahd. kielioppivirheet jo editoinnin aikana
+
+Lisäksi IDE mahdollistaa ohjelmien kääntämisen ja kehittämisen (debuggaus) saman ohjelmiston sisältä, mutta tämä ei välttämättä ole tarpeen. On myös ihan ok käyttää normaalia komentoriviä kääntämiseen ja selaimen kehitystyökaluja vianetsintään.
+
+Suositeltavia:
+
+- [Visual Studio Code](https://code.visualstudio.com)
+
+   Microsoftilta, ilmainen. Hyvin yleisesti käytetty.
+   
+- [WebStorm](https://www.jetbrains.com/webstorm/)
+
+   IntelliJ:n fronttieditori. Kurssin pitäjän valinta.
+   
+   Maksaa eur 59 / 47 / 35 / v (vuosittain aleneva hinta); 30 pv ilmainen koekäyttö.
+
+>WebStormiin pyydetään kurssin osallistujille ilmainen käyttöavain. Voit ottaa aluksi koekäyttöön ja antaa lisenssiavaimen kurssin kuluessa.
+
+Kurssin tarkoituksena ei ole tutustua itse työkaluihin, joten jos IDE on sinulle uusi, ota tässä vaiheessa aikaa tutustuaksesi sen perusominaisuuksiin esim. katsomalla videoita ja kokeilemalla jonkun projektin editointia.
+
+>Huom: Visual Studio Code:n suhteen *sinun* pitää olla osaavampi. WebStormin suhteen kurssin pitäjä pyrkii tarpeen tullen auttamaan. :)
+
+### Pluginit
+
+Osa IDE:n toiminnallisuudesta tulee lisäosista. WebStormin käyttäjälle suosittelemme seuraavien lisäosien asentamista (`Preferences` > `Plugins`):
+
+- `.env files support`
+
+Tarkista lisäksi, että seuraavat plugarit ovat päällä:
+
+- `Node.js`
+- `Vue.js`
+- `Git`
+- `EditorConfig`
+
+### Vinkki
+
+Lähdekoodit kannattaa kerätä johonkin tiettyyn hakemistorakenteeseen, käyttötavan mukaan.
+
+Kurssin pitäjä on havainnut seuraavan järjestelyn toimivaksi:
+
+```
+~
+\-- Git/
+\-- Sources/
+\-- Temp/
+```
+
+`Git` sisältää klooneja omista GitHub-repoistani.
+`Sources` on muita open source -projekteja. 
+`Temp` on hetkellisiä asioita, jotka voi huoleti heittää pois.
+
+Tämän puitteissa `git` pitääkin sitten hyvää huolta tiedostojen järjestyksestä. :)
 
 
+## Node ja npm
 
+[Node.js](https://nodejs.org/en/) on JavaScript-pohjainen palvelinohjelma, jota käytetään yleisesti myös selainsovellusten rakennusalustana.
+
+`npm` (Node package manager) on Node:n riippuvuuksien hallintatyökalu, jonka kautta saamme selainprojektin tarvitsemat kirjastot. Se asentuu Noden yhteydessä.
+
+>Myös muita, npm:ää ehkä parempia työkaluja riippuvuuksien hallintaan on olemassa (mm. `yarn` ja `pnpm`). Kurssilla riittää kuitenkin perus-npm.
+
+### Noden versiot
+
+Noden *parilliset* versiot (12, 14, ...) ovat stabiileja ja tarkoitettu tuotantokäyttöön. *Parittomat* (15, ...) ovat uusimpien ominaisuuksien kokeiluun (kehittäjille) tarkoitettuja.
+
+Kurssille käy mikä tahansa 14.3 -versiota uudempi. Tällä hetkellä (huhtik. 2021) Node tarjoaa:
+
+>![node-versiot veppisivulla](.images/node-versions.png)
+
+Valitse jompi kumpi noista.
+
+Huom. Useat ohjeet Internetissä suosittelevat `nvm`-työkalun asennusta. Se mahdollistaa samanaikaisesti *useiden* eri node-versioiden hallinnan. Tällä kurssilla emme kuitenkaan tarvitse sitä, joten - ellei sinulla jo ole `nvm` käytössä - asenna pelkkä Node haluamastasi versiosta.
+
+<image src=".images/win10-ubuntu.png" width=100 />
+
+Microsoftin ohjeet suosittelevat WSL2:n ja `nvm`:n käyttöä, mutta kurssille riittää pelkän tietyn Node-version asennus. Voit joko edetä heidän WSL2-ohjeiden mukaan tai tehdä pelkän Node-asennuksen Linux-kohdan ohjeita seuraten.
+
+- [Get started using Node.js on Windows for beginners](https://docs.microsoft.com/en-us/windows/nodejs/beginners) (Microsoft, syysk. 2019)
+  - [Set up your Node.js development environment with WSL 2](https://docs.microsoft.com/en-us/windows/nodejs/setup-on-wsl2) (Microsoft, heinäk. 2020)
+
+
+<image src=".images/linux.png" width=100 />
+
+[Nodesource instructions](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions):
+
+```
+$ curl -fsSL https://deb.nodesource.com/setup_15.x | sudo -E bash -
+$ sudo apt-get install -y nodejs
+```
+
+>Tuo komento noutaa verkosta paketin ja asentaa sen juurikäyttäjänä. Tavallaan arveluttavaa, mutta de facto -tapa Node.js:n asentamiseen.
+
+
+<image src=".images/brew.png" width=90 />
+
+```
+$ brew install node
+```
+
+<!-- tbd. tuleeko `npm` samalla?
+-->
+
+
+## Muut komentorivityökalut
+
+Repomme npm-paketointi ja skriptit olettavat, että koneeltasi löytyvät lisäksi (ainakin) seuraavat työkalut:
+
+```
+$ grep --version
+grep (BSD grep) 2.5.1-FreeBSD
+
+$ sed --version
+# macOS:lla aiheuttaa virheilmoituksen. Ok: BSD 'sed' ei sisällä versionumerointia.
+
+$ curl --version
+curl 7.64.1 (x86_64-apple-darwin20.0) libcurl/7.64.1 (SecureTransport) LibreSSL/2.8.3 zlib/1.2.11 nghttp2/1.41.0
+Release-Date: 2019-03-27
+Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtsp smb smbs smtp smtps telnet tftp 
+Features: AsynchDNS GSS-API HTTP2 HTTPS-proxy IPv6 Kerberos Largefile libz MultiSSL NTLM NTLM_WB SPNEGO SSL UnixSockets
+```
+
+Versioiden ei tarvitse tietenkään olla ihan samoja. 
+
+Tarvittaessa asenna puuttuvat työkalut (esim. `sudo apt install curl` tai `brew install curl`).
 
 
 ---
 
-<small>Kuvat: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)</small>
+<p align=right>Seuraavaksi: [Firebase:n asennus](FI 0.1-firebase.md)
 
+<small>Kuvat: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)</small>
