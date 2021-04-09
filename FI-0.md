@@ -4,6 +4,9 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 <img alt="sirkusteltta" src="images/wikimedia/Cirque_Joseph_Bouglione_a_Massy_le_9_avril_2017_-_4.jpg" width=700 />
 
+<!-- Harmi, nimen 'à' ei onnistunut.
+-->
+
 Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
 ## Tarvitset
@@ -19,11 +22,12 @@ Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 - Bash-ohjelmointialustan
 
    ![](images/linux.w100.png)
-   <image src="images/linux.png" width=100 />
+   <!--image src="images/linux.png" width=100 /-->
    
    Mikä vain Linux käynee (ei ole testattu).
    
-   <image src="images/win10-ubuntu.png" width=100 />
+   ![](images/win10-ubuntu.w100.png)
+   <!--image src="images/win10-ubuntu.png" width=100 /-->
    
    Windowsille kannattaa asentaa WSL2 ja siihen esim. Ubuntu 20.04 LTS. [Ohjeet englanniksi](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Microsoft)
    
@@ -34,7 +38,8 @@ Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
    >Tarvitsemme bash:ia, koska vaikka projekti on npm-vetoinen (ja npm löytyy Windowsille suoraan), käännöksissä jne. käytetään Unix-työkaluja ja skriptejä siellä täällä. Toisaalta myös Microsoft itse suosittelee Linux on Windows -ratkaisua veppikehitykseen.
 
-   <image src="images/brew.png" width=90 />
+   ![](images/brew.w90.png)
+   <!--image src="images/brew.png" width=90 /-->
    
 	Macin käyttäjille [HomeBrew](https://brew.sh):n asennus on aika välttämätön.
 
@@ -129,7 +134,8 @@ Valitse jompi kumpi noista.
 
 Huom. Useat ohjeet Internetissä suosittelevat `nvm`-työkalun asennusta. Se mahdollistaa samanaikaisesti *useiden* eri node-versioiden hallinnan. Tällä kurssilla emme kuitenkaan tarvitse sitä, joten - ellei sinulla jo ole `nvm` käytössä - asenna pelkkä Node haluamastasi versiosta.
 
-<image src="images/win10-ubuntu.png" width=100 />
+![](images/win10-ubuntu.w100.png)
+<!--image src="images/win10-ubuntu.png" width=100 /-->
 
 Microsoftin ohjeet suosittelevat WSL2:n ja `nvm`:n käyttöä, mutta kurssille riittää pelkän tietyn Node-version asennus. Voit joko edetä heidän WSL2-ohjeiden mukaan tai tehdä pelkän Node-asennuksen Linux-kohdan ohjeita seuraten.
 
@@ -137,7 +143,8 @@ Microsoftin ohjeet suosittelevat WSL2:n ja `nvm`:n käyttöä, mutta kurssille r
   - [Set up your Node.js development environment with WSL 2](https://docs.microsoft.com/en-us/windows/nodejs/setup-on-wsl2) (Microsoft, heinäk. 2020)
 
 
-<image src="images/linux.png" width=100 />
+![](images/linux.w100.png)
+<!--image src="images/linux.png" width=100 /-->
 
 [Nodesource instructions](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions):
 
@@ -149,7 +156,8 @@ $ sudo apt-get install -y nodejs
 >Tuo komento noutaa verkosta paketin ja asentaa sen juurikäyttäjänä. Tavallaan arveluttavaa, mutta de facto -tapa Node.js:n asentamiseen.
 
 
-<image src="images/brew.png" width=90 />
+![](images/brew.w90.png)
+<!--image src="images/brew.png" width=90 /-->
 
 ```
 $ brew install node
@@ -181,6 +189,25 @@ Versioiden ei tarvitse tietenkään olla ihan samoja.
 
 Tarvittaessa asenna puuttuvat työkalut (esim. `sudo apt install curl` tai `brew install curl`).
 
+
+## Markdown-editori (valinnainen)
+
+Projektin dokumentointi on tehty [Markdown](https://www.markdownguide.org) -syntaksilla.
+
+On hyvä, jos käytössäsi on kykenevä editori `.md`-tiedostojen käsittelyyn. IDE-laajennukset kelpaavat paremman puutteessa (niissä on "preview"-jolla näet tiedoston luettavammassa muodossa), mutta kurssin pitäjä arvostaa erillistä editoria.
+
+Jos Markdown on sinulle täysin uusi asia, voi olla hyvä, että tutustut sen syntaksiin lyhyesti (noin 5min) ennen kurssin alkamista, esim. [tästä](https://www.markdownguide.org/basic-syntax/).
+
+Esimerkkejä editoreista:
+
+||OS|Comments|
+|---|---|---|
+|[MarkdownPad](http://markdownpad.com)|Windows|Kehitys näyttää jääneen vuoteen 2013; toimiiko Windows 10:llä?|
+|[Markdown Monster](https://markdownmonster.west-wind.com)|Windows|kurssin pitäjän Windows-valinta v.2019|
+||Linux|
+||macOS|
+
+*Kurssin pitäjän valinta Macille on ollut [MacDown](https://macdown.uranusjr.com), mutta sillä on inhottava bugi kuvien renderöinnin kanssa. Ei siis aivan ideaali.*
 
 ---
 
