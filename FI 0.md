@@ -2,8 +2,7 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 # 0. Kehitysympäristön pystytys
 
-![](.images/wikimedia/Cirque_Joseph_Bouglione_à_Massy_le_9_avril_2017_-_4.jpg)
-
+![sirkusteltta](images/wikimedia/Cirque_Joseph_Bouglione_à_Massy_le_9_avril_2017_-_4.jpg)
 
 Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
 
@@ -184,6 +183,6 @@ Tarvittaessa asenna puuttuvat työkalut (esim. `sudo apt install curl` tai `brew
 
 ---
 
-<p align=right>Seuraavaksi: [Firebase:n asennus](FI 0.1-firebase.md)
+<p align=right>Seuraavaksi: [Firebase:n asennus](FI%200.1-firebase.md)
 
 <small>Kuvat: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)</small>

@@ -12,7 +12,7 @@ Kurssi on tarkoitus aloittaa 21.4. (ke illat) ja jatkua ehkä vappuun asti, ehk�
 |---|---|
 |0.|[Kehitysympäristön pystytys](FI%200)|
 ||Ennen kurssin alkua jokaisella tulisi olla sopiva tietokone, materiaalissa kuvatut komentorivityökalut (mm. Node, `npm`, `firebase` CLI) asennettuna, sekä Firebase-tili avattuna ja sillä yksi projekti luotuna.|
-|1.|[0:sta täyteen vauhtiin](FI%201)|
+|1.|[0:sta täyteen vauhtiin](FI%201) *(tulossa...)*|
 ||Tehdään reposta oma "forkki" GitHub:ssa, käydään sen eri osa-alueet läpi, kääntäen ja tuupaten samalla pilveen. Tarkistetaan, että homma toimii kaikilla.|  
 |2.|Sovellus (front end)|
 ||Tutustutaan aplikaation koodiin: Vue, Vue Router|

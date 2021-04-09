@@ -1,0 +1,16 @@
+# Editing notes
+
+## Hide files from Wiki
+
+*Anything* '.md' gets shown in the side bar.
+That's why this file is '.txt'. 
+
+
+## Images
+
+>markdown !()[] syntax will not work
+<sub>[source](https://gist.github.com/TT--/14260aef6c0e31fca5b37e7cb3c53020)</sub>
+
+Tämä on ärsyttävää, koska paikallinen editori ei taas osaa `[[path]]` -merkintää.
+
+
