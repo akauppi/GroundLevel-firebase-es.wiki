@@ -94,6 +94,9 @@ Tarkista lisäksi, että seuraavat plugarit ovat päällä:
 - `Git`
 - `EditorConfig`
 
+>Vastaavasti VS Code:lla asenna ainakin plugarit [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) ja [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig).
+
+<!-- tarpeeton?
 ### Vinkki
 
 Lähdekoodit kannattaa kerätä johonkin tiettyyn hakemistorakenteeseen, käyttötavan mukaan.
@@ -112,7 +115,7 @@ Kurssin pitäjä on havainnut seuraavan järjestelyn toimivaksi:
 `Temp` on hetkellisiä asioita, jotka voi huoleti heittää pois.
 
 Tämän puitteissa `git` pitääkin sitten hyvää huolta tiedostojen järjestyksestä. :)
-
+-->
 
 ## Node ja npm
 
