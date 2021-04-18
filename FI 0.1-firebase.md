@@ -109,40 +109,38 @@ Sinulla on nyt projekti ja siinä web-sovellus luotuna. Projekti toimii "Spark"-
 
 ![](images/firebase-project-summary.png)
 
+
+### Region-valinta
+
+Luotu projekti on ilman region-valintaa, mikä tarkoittaa, että sen taustajärjestelmiä ajetaan USA:n keskilännessä: `us-central1`. Tämä voi olla ok, mutta voit myös vaihtaa projektin paikallisemmaksi:
+
+Firebase-konsoli > `Project Overview` > `Project Settings`
+
+![](images/part0/project-settings.png)
+
+![](images/part0/region-select.png)
+
+>Huom: Valitse mieluummin `Regional` kuin `Multi-region`. Jälkimmäinen on tuotantovarmempi vaihtoehto, jossa järjestelmät replikoidaan usealle eri vyöhykkeelle toimintakatkojen minimoimiseksi. Se myös maksaa enemmän. Pääset aika pitkälle pelkällä `Regional`-asetuksella. :)
+
+Valitettavasti Suomen Haminan konesali (`europe-north1`) ei ole Firebase:n käyttäjien valittavissa.
+
+Varoitusta siitä, että region-vaihtoehtoa ei voi jatkossa muuttaa ei tarvitse ottaa liian vakavasti. Voit aina luoda kokonaan uuden pilviprojektin ja poistaa aiemman.
+
+<!-- liikaa
+>Huom: Projektin vaihto muuttaa web-sovelluksesi julkista osoitetta (URL). Kokeiluissa ja kehityskäytössä tämä ei haittaa. Kun sinulle alkaa tulla oikeita käyttäjiä, kannattaa harkita oman domainin käyttöä.
+-->
+
 Olemme valmiita seuraavaan vaiheeseen, jossa luotua projektia hallitaan komentoriviltä.
 
 
-<!-- Ei tarvita; muutos repossa
-## Komentorivityökalun asennus
-
-Firebase:n komentorivityökalu eli "Firebase CLI" (Command Line Interface) on npm-paketti, jonka lähdekoodi (MIT-lisenssillä) löytyy netistä:
-
-https://github.com/firebase/firebase-tools
-
-Asennetaan sen viimeisin versio:
-
-```
-$ npm install -g firebase-tools
-```
-
-```
-$ firebase --version
-9.9.0
-```
-
-Työkalua kannattaa silloin tällöin päivittää samaisella komennolla. Toisin kuin esim. Google Cloudin `gcloud`-komento, se ei asiasta mitään muistuta.
-
-Uusimmat versiot ja niiden muutokset löytyvät painamalla GitHub:n oikean reunan `Releases` -tietoja. Esim. [9.9.0](https://github.com/firebase/firebase-tools/releases/tag/v9.9.0)
--->
-
-## Komentorivityökalu
+## Komentorivityökalu(n asennuksen välttäminen)
 
 Ohjeet yleensä opastavat asentamaan `firebase-tools`-nimisen paketin globaalisti koneellesi.
 
-Tämä ei enää uusimmilla `npm`:llä ole oikeastaan tarpeen. Voit käyttää tämän tapaisia komentoja `npx`-käynnistyskomennon kautta.
+Tämä ei enää uusimmilla `npm`:llä ole oikeastaan tarpeen. Voit käyttää Firebase CLI-komentoja `npx`-käynnistyskomennon kautta.
 
 
-### Firebase login ja projektin aktivointi
+### Firebase login
 
 Tehdään vielä yksi asia, ennen kuin ollaan valmiita kurssille.
 
@@ -212,6 +210,7 @@ firebase.initializeApp({
 ```
 
 Siinä kaikki!
+
 
 
 ## Taustamateriaalia
