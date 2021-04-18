@@ -4,16 +4,16 @@
 
 Hacklab Helsinki kevään 2021 `#web-kehitys` -kurssin sivu.
 
-Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua ehkä vappuun asti, ehkä pari kertaa yli.
+Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua 2.6. asti, ehkä pari kertaa yli.
 
 ### Kurssin alustava runko
 
 |||
 |---|---|
 |0.|[Kehitysympäristön pystytys](FI-0)|
-||Ennen kurssin alkua jokaisella tulisi olla sopiva tietokone, materiaalissa kuvatut komentorivityökalut (mm. Node, `npm`, `firebase` CLI) asennettuna, sekä Firebase-tili avattuna ja sillä yksi projekti luotuna.|
+||Ennen kurssin alkua jokaisella tulisi olla sopiva tietokone, materiaalissa kuvatut komentorivityökalut (mm. Node, `npm`) asennettuna, sekä Firebase-tili avattuna ja sillä yksi projekti luotuna.|
 |1.|[0:sta täyteen vauhtiin](FI-1) *(tulossa...)*|
-||Tehdään reposta oma "forkki" GitHub:ssa, käydään sen eri osa-alueet läpi, kääntäen ja tuupaten samalla pilveen. Tarkistetaan, että homma toimii kaikilla.|  
+||Tehdään reposta oma "forkki" GitHub:ssa, käydään sen eri osa-alueet läpi, kääntäen ja tuupaten samalla pilveen. Tarkistetaan, että homma toimii kaikilla. <br/>+ Tutustutaan Cloud Firestore:n pääsynhallintamekanismiin (Security Rules). |
 |2.|Sovellus (front end)|
 ||Tutustutaan aplikaation koodiin: Vue, Vue Router|
 |3.|Sovellus II| 

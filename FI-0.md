@@ -43,6 +43,12 @@ Nämä toimet on tarkoitus tehdä ennen kurssin alkua.
    
 	Macin käyttäjille [HomeBrew](https://brew.sh):n asennus on aika välttämätön.
 
+- JRE 1.8 tai uudemman
+
+   Tämä tarvitaan Firebase:n emulaattoreita varten, jotka on toteutettu Javalla.
+   
+   Suosittelen uudempaa kuin Firebase:n mainitsema perustaso.
+   
 ### Testataan!!!
 
 ```
@@ -53,6 +59,12 @@ Copyright (C) 2007 Free Software Foundation, Inc.
 
 Versiolla ei niin väliä ole. Bash 3.x lienee kuitenkin hyvä olla.
 
+```
+$ java --version
+openjdk 14.0.2 2020-07-14
+OpenJDK Runtime Environment (build 14.0.2+12-46)
+OpenJDK 64-Bit Server VM (build 14.0.2+12-46, mixed mode, sharing)
+```
 
 ## Integrated Development Environment (IDE)
 

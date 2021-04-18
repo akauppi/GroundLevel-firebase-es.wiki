@@ -109,9 +109,10 @@ Sinulla on nyt projekti ja siinä web-sovellus luotuna. Projekti toimii "Spark"-
 
 ![](images/firebase-project-summary.png)
 
-Olemme valmiita seuraavaan vaiheeseen, joka on komentorivityökalun asennus.
+Olemme valmiita seuraavaan vaiheeseen, jossa luotua projektia hallitaan komentoriviltä.
 
 
+<!-- Ei tarvita; muutos repossa
 ## Komentorivityökalun asennus
 
 Firebase:n komentorivityökalu eli "Firebase CLI" (Command Line Interface) on npm-paketti, jonka lähdekoodi (MIT-lisenssillä) löytyy netistä:
@@ -132,13 +133,23 @@ $ firebase --version
 Työkalua kannattaa silloin tällöin päivittää samaisella komennolla. Toisin kuin esim. Google Cloudin `gcloud`-komento, se ei asiasta mitään muistuta.
 
 Uusimmat versiot ja niiden muutokset löytyvät painamalla GitHub:n oikean reunan `Releases` -tietoja. Esim. [9.9.0](https://github.com/firebase/firebase-tools/releases/tag/v9.9.0)
+-->
+
+## Komentorivityökalu
+
+Ohjeet yleensä opastavat asentamaan `firebase-tools`-nimisen paketin globaalisti koneellesi.
+
+Tämä ei enää uusimmilla `npm`:llä ole oikeastaan tarpeen. Voit käyttää tämän tapaisia komentoja `npx`-käynnistyskomennon kautta.
+
 
 ### Firebase login ja projektin aktivointi
 
-Tehdään vielä yksi asia, ennenkuin ollaan valmiita kurssille.
+Tehdään vielä yksi asia, ennen kuin ollaan valmiita kurssille.
+
+Seuraava komento yhdistää paikallisen käyttäjätunnuksesi Firebase-tiliisi niin, että `npx firebase-tools` -komento pystyy ohjaamaan sitä jatkossa. Tätä tarvitaan esim. sovellusten tuuppaukseen (deployment) pilveen.
 
 ```
-$ firebase login
+$ npx firebase-tools login
 i  Firebase optionally collects CLI usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you.
 
 ? Allow Firebase to collect CLI usage and error reporting information? No
@@ -171,7 +182,7 @@ Komento autentikoi sinut selaimen avustuksella. Näin olet antanut `firebase` -k
 Tarkistetaan vielä, että `firebase` -komento todella toimii. 
 
 ```
-$ $ firebase projects:list
+$ npx firebase-tools projects:list
 ✔ Preparing the list of your Firebase projects
 ┌────────────────────────────┬────────────────────────────┬────────────────┬──────────────────────┐
 │ Project Display Name       │ Project ID                 │ Project Number │ Resource Location ID │
@@ -185,7 +196,7 @@ $ $ firebase projects:list
 Konsolin näyttämä Firebase web-sovelluksen konfiguraatio saadaan esiin komennolla:
 
 ```
-$ firebase --project test-090421 apps:sdkconfig
+$ npx firebase-tools --project test-090421 apps:sdkconfig
 ✔ Downloading configuration data of your Firebase WEB app
 ...
 
