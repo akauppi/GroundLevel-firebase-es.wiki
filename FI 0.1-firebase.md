@@ -110,34 +110,41 @@ Sinulla on nyt projekti ja siinä web-sovellus luotuna. Projekti toimii "Spark"-
 ![](images/firebase-project-summary.png)
 
 
-### Region-valinta
+### Firestore ja Auth -enablointi
 
-Luotu projekti on ilman region-valintaa, mikä tarkoittaa, että sen taustajärjestelmiä ajetaan USA:n keskilännessä: `us-central1`. Tämä voi olla ok, mutta voit myös vaihtaa projektin paikallisemmaksi:
+Tulemme käyttämään Firebase:stä ainakin Cloud Firestore:a (tietokanta) ja autentikointia. Nämä pitää laittaa konsolista aktiivisiksi.
 
-Firebase-konsoli > `Project Overview` > `Project Settings`
+- Firebase-konsoli > `Build` > `Firestore` > `Create database`
 
-![](images/part0/project-settings.png)
+   ![](images/part0/firestore-aaa.png)
 
-![](images/part0/region-select.png)
+   Jätä valinta `Start in production mode` päälle. Sillä ei ole väliä, koska pian korvaamme suojaussäännöt repon sisältämillä. Paina `Next`.
+   
+   ![](images/part0/firestore-region.png)
 
->Huom: Valitse mieluummin `Regional` kuin `Multi-region`. Jälkimmäinen on tuotantovarmempi vaihtoehto, jossa järjestelmät replikoidaan usealle eri vyöhykkeelle toimintakatkojen minimoimiseksi. Se myös maksaa enemmän. Pääset aika pitkälle pelkällä `Regional`-asetuksella. :)
+   Jotkut Firebase-osat, kuten Cloud Firestore, vaativat, että valitset sen maantieteellisen alueen, jonka tietokeskuksissa projektiasi ajetaan.
+   
+   Kannattaa valita jotain käyttäjiäsi lähellä olevaa. **Valitse "Region"-vaihtoehtojen alta!** Multi-region tarkoittaa useamman konesalin ylittävää operointia, joka maksaa enemmän ja on meidän käytössämme tarpeetonta (isoille yrityksille, jos halutaan olla ekstravarmoja toimintojen uptime:n suhteen).
 
-Valitettavasti Suomen Haminan konesali (`europe-north1`) ei ole Firebase:n käyttäjien valittavissa.
+- Firebase-konsoli > `Authentication` > `Sign-in method`
 
-Varoitusta siitä, että region-vaihtoehtoa ei voi jatkossa muuttaa ei tarvitse ottaa liian vakavasti. Voit aina luoda kokonaan uuden pilviprojektin ja poistaa aiemman.
+   Valitse `Google`-autentkointi päälle. Tulemme käyttämään sitä sovelluksessa.
+   
+   Voit joutua antamaan joitain tietoja autentikointiin liittyen. Nämä esitetään käyttäjälleen sovellukseen kirjauduttaessa. Voit käydä vaihtamassa niitä myöhemmin.
 
-<!-- liikaa
->Huom: Projektin vaihto muuttaa web-sovelluksesi julkista osoitetta (URL). Kokeiluissa ja kehityskäytössä tämä ei haittaa. Kun sinulle alkaa tulla oikeita käyttäjiä, kannattaa harkita oman domainin käyttöä.
--->
+   ![](images/part0/auth-google-enable.png)
+
+Sillä, valitsetko `europe-west2` tai `europe-west6` ei käytännössä ole merkitystä. Voit tutustua Firebase:n paikkakuntatarjontaan täällä: [Cloud Function locations](https://firebase.google.com/docs/functions/locations).
+
 
 Olemme valmiita seuraavaan vaiheeseen, jossa luotua projektia hallitaan komentoriviltä.
 
 
-## Komentorivityökalu(n asennuksen välttäminen)
+## Komentorivityökalu
 
 Ohjeet yleensä opastavat asentamaan `firebase-tools`-nimisen paketin globaalisti koneellesi.
 
-Tämä ei enää uusimmilla `npm`:llä ole oikeastaan tarpeen. Voit käyttää Firebase CLI-komentoja `npx`-käynnistyskomennon kautta.
+Tämä ei enää uusimmilla `npm`:llä ole tarpeen. Voit käyttää Firebase CLI-komentoja `npx`-käynnistyskomennon kautta.
 
 
 ### Firebase login
