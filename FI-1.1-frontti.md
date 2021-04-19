@@ -129,4 +129,4 @@ Käydään tuolla (kunkin omalla) sovellussaitilla. Näkyykö siellä mitään?
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-1.1-frontti">1.2 Cloud Firestore turvasäännöt</a></p>
+<p align=right>Seuraavaksi: <a href="FI-1.2-tietomalli">1.2 Cloud Firestore tietomalli</a></p>
