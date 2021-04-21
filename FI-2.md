@@ -2,6 +2,9 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 # 2. Sovellus (front-end)
 
+![](images/wikimedia/640px-PabloRey_Campo_policronico_56_Bcn_2000.jpg)
+
+<p align="right"><small>Kuva: <a href="https://commons.wikimedia.org/wiki/Main_Page">Wikimedia Commons</a>, CC BY-AS 4.0</small></p>
 
 Tällä kurssikerralla:
 
@@ -353,6 +356,10 @@ Seuraavaksi katsomme:
 
 Näin saame aikaan paketin (ryhmän ES-moduleita), jotka voidaan antaa `app-deploy-ops` -sisarprojektille vietäväksi tuotantoon ja siellä seurattavaksi.
 
+Mikäli haluat kehittää omaa sovellustasi, voit aloittaa sen tältä pohjalta. Kurssin jatkokerrat käsittelevät sitä, miten sovellus pakataan tuotantokäyttöön ja miten veppisovellusta seurataan (ja parannetaan) sen ollessa "kentällä". 
+
+
 ---
 
 <p align=right>Seuraavaksi: <a href="FI-2.1-cypress">2.1 Cypress-käyttöliittymätestaus</a></p>
+
