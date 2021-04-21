@@ -36,7 +36,7 @@ Luo ensin sopiva hakemistorakenne ohjelmistokehityksesi pohjaksi. Kurssin pitäj
 Kun tiedät, mihin [GroundLevel](https://github.com/akauppi/GroundLevel-firebase-es) -repon haluat kloonata, tee siinä hakemistossa:
 
 ```
-$ git clone git@github.com:akauppi/GroundLevel-firebase-es.git
+$ git clone https://github.com/akauppi/GroundLevel-firebase-es.git
 ...
 $ cd GroundLevel-firebase-es
 ```
