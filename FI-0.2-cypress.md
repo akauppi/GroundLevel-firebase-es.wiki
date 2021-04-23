@@ -54,13 +54,15 @@ Tämä riittää toistaiseksi. Kurssilla (kun olemme kloonanneet Git-repon) avat
 
 ### WSL2 -valmistelut
 
-WSL2-puolella (bash) tehdään seuraavat valmistelut:
+WSL2-puolella (bash) tehdään Cypressin Linux-alustalla vaatimat asennukset:
 
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
 $ sudo sudo apt install libgtk-3-dev libnotify-dev libgconf-2-4 libnss3 libxss1 libasound2
 ```
+
+>Linux-puolen Cypress-asennus (joka on kokonaan erillinen edellä tehdystä Windows-asennuksesta) tehdään kurssin kuluessa. Käytämme sitä automaattiseen testaukseen ("headless") komentoriviltä.
 
 Tämän jälkeen olet valmiina kurssin aloitukseen!
 
