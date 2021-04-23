@@ -216,10 +216,6 @@ firebase.initializeApp({
 });
 ```
 
-Siinä kaikki!
-
-
-
 ## Taustamateriaalia
 
 Jos haluat tutustua Firebase:en paremmin jo ennen kurssin aloitusta, netissä on hyvää materiaalia:
@@ -239,4 +235,5 @@ Oletamme, että sinulla on perustiedot web-sivujen perustekniikoista. Näitä vo
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-1">1. Täyteen vauhtiin</a></p>
+<p align=right>Seuraavaksi: <a href="FI-0.2-Cypress.md">0.2 Cypress-valmistelut</a></p>
+
