@@ -49,6 +49,10 @@ Varaa asennukseen ehkä 30..40 min ja 1GB levytilaa.
 
    ![](images/part0/cypress-launched-win10.png)
 
+>Voit nyt kiinnittää käynnissä olevan Cypress:in tehtäväpalkkiin. Ohjelman ikoni > oikea klikki > `Kiinnitä tehtäväpalkkiin`. 
+>
+>Näin sen käynnistys uudestaan on helpompaa.
+
 Tämä riittää toistaiseksi. Kurssilla (kun olemme kloonanneet Git-repon) avataan frontin hakemisto tuosta `select manually` -kohdasta. :)
 
 
