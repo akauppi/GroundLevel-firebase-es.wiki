@@ -9,8 +9,8 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 Tällä kurssikerralla:
 
 - pyöritään hakemistossa `packages/app`
-- tutustutaan Vue.js 3 -alustaan (web framework)
-- tutustutaan "routtaukseen" (client side routing) ja sen toteutukseen Vue Router -kirjastolla
+- tutustutaan Vue.js 3 -alustaan
+- tutustutaan selainpuolen  routtaukseen ("client-side routing") ja sen toteutukseen Vue Router -kirjastolla
 
 Jos aika riittää:
 
@@ -18,9 +18,17 @@ Jos aika riittää:
 
 ## Aloitus ja ihmettely
 
+Ensin juuritasolla:
+
+```
+$ git pull
+$ npm install
+```
+
+Sitten frontin hakemistossa:
+
 ```
 $ cd packages/app
-$ git pull
 $ npm install
 ```
 
@@ -30,6 +38,7 @@ Katsotaan hakemiston sisältöä hetki IDE:ssä:
 
 ><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=40 /> *Käydään läpi tämän tason tiedostot / hakemistot*
 
+<!-- hidden
 **`package.json`**
 
 Katsotaan, mitä se on syönyt. Sisältää skriptit:
@@ -66,8 +75,7 @@ README kertoo, mitä projektin kehittäjän mielestä sinun (tai hänen itsensä
 
 Luetaan se läpi. 
 
-Hyvä `README` on ytimekäs mutta luettava. Kannattaa pyrkiä toistamaan tiettyä perusrakennetta omassa (yrityksensä?) työssä. Tämä rakenne on syntynyt n. 10 vuoden työn aikana.
-
+Hyvä `README` on ytimekäs mutta luettava.
 
 ><img src="images/summer-essentials-icon-set/summer/retina/summer-16@2x.png" width=40 /> *Onko kaikilla sopiva Markdown -editori käytössään?*
 
@@ -83,17 +91,10 @@ Katsotaan README:tä ensin sen rakenteen kannalta:
 
 Alussa kerrotaan, mitä työkaluja pitää olla ja pyritään nopeasti liikkeelle. Keskivaiheessa annetaan tarkempia ohjeita (niiden sisällöllä ei nyt ole väliä).
 
-Kehittäjä on valinnut jakaa README:n useampaan osaan. Jatketaan `README.2-tests.md`:llä, avaamalla se.
-
 - Introducing Cypress
 - Testing
-
-Ja vielä kolmas: `README.3-forward.md`.
-
 - Give feedback!
 - Contribution
-
-Tämä näemmä "sulkee kannet". Lopussa voi myös olla "References", jossa annetaan lisävinkkejä tausta-aineistoista.
 
 On *taito* dokumentoida lyhyesti.
 
@@ -106,10 +107,6 @@ Kyse on siis tavallaan *mukavuuden optimoinnista*, keskipitkän aikavälin yli. 
 **`CHANGELOG.md`**
 
 - Mitä viimeksi on muuttunut?
-
-**`KNOWN.md`**
-
-- Onko jotain tiedossa olevia vikoja?
 
 Tässä yhteydessä voisi vilkaista myös [GitHub Issues](https://github.com/akauppi/GroundLevel-firebase-es/issues).
 
@@ -151,9 +148,9 @@ Katsotaan samalla tavalla tämän `src`-haaran sisältö, kauttaaltaan (napsi ka
 >
 >Mitä huomaat tuosta listasta ihan päältä?
 
-<!-- Vue-tiedostot
+<_!-- Vue-tiedostot
 Juuren /tools, /firebase ja /data -hakemistot
--->
+--_>
 
 Tämän kuvan voisi vaikka printata paperille. Sen verran olennainen se kurssille on.
 
@@ -229,7 +226,7 @@ Mihin `projectsSortedRef` sitten menee?
     YOU ARE AT HOME 🏯
   </div>
 
-  <!-- New button + visited projects (latest first) -->
+  <!_-- New button + visited projects (latest first) --_>
   <div class="flex-container">
     <NewTile />
     <ProjectTile v-for="[id,projectD] in projectsSorted" :key="id" :title="projectD.title" :projectId="id" />
@@ -248,11 +245,11 @@ Mihin `projectsSortedRef` sitten menee?
 `:title` ja `:projectId` *sitovat* (bind) saamansa arvot elementin (`ProjectTile`) properteihin eli "propseihin".
 
 Lopputuloksena siis näemme... <font size=5>🙈</font>
+-->
 
 <!--
 
 ![](images/part2/sorted-projects-in-browser.png)
--->
 
 ---
 
@@ -261,11 +258,13 @@ Lopputuloksena siis näemme... <font size=5>🙈</font>
 >Tehdään emulaattoriin yksi projekti lisää!
 
 ---
+-->
 
 Olemme nyt tutustuneet Vue.js -komponenttiin käytännössä ja reaktiiviseen tiedon kulkuun tietokannasta selaimeen.
 
 Koko web-sovellus on kokoelma tällaisia komponentteja, alkaen itse aplikaatiosta (`src/App/index.vue`).
 
+<!--
 Seuraavaksi katsotaan kahta erityistä JavaScript-tiedostoa, jotka löytyvät tavalla tai toisella jokaisesta "single page app" (SPA) -sovelluksesta. 
 
 
@@ -295,6 +294,7 @@ Tiedostossa ei ole juurikaan sovelluskohtaista asiaa. Ne on suosiolla jätetty V
 ### `router.js`
 
 Client side routing vaatii ihan oman alustuksensa.
+-->
 
 ---
 
@@ -315,12 +315,10 @@ Paina yhtä projektilaatikkoa.
 Selaimen osoitekenttään tulee jotain sellaista kuin:
 
 ```
-http://localhost:3012/projects/0dyE0HDZvi1L5DpcXjv2
+http://localhost:3000/projects/1
 ```
 
-Hmm..
-
-Kyseessä on Firestore:sta löytyvä projektin tunnus. Ei sillä niin väliä. Olennaisempaa on, että olemme nyt *osoitteessa* `projects/0dyE0HDZvi1L5DpcXjv2`.
+Todellisuudessa `1` tilalla olisi jokin Firestore:sta löytyvä projektin tunnus, kuten `0dyE0HDZvi1L5DpcXjv2`. Nyt `1` tulee meidän kehityksen pohjadatasta (`local/docs.js`).
 
 Kun *vanhassa mallissa* tämä olisi tarkoittanut uuden sivun lataamista (ja välkähdystä, kun se rendataan selaimessa näkyviin), nyt siirtymä on huomaamaton. Mitään siihen liittyvää tietoa ei kulje palvelimen (hosting) ja selaimen välillä. Tietokannan ja selaimen välillä tietoa voi sen sijaan siirtyä - tai sitten ei.
 
@@ -342,8 +340,6 @@ VAROITUS!
 
 Vue Router -koodi on aika kryptistä. Riittää, kun ymmärtää siitä suurimman osan ja osaa lisätä uusia reittejä / muuttaa niitä, tarpeen tullen.
 
->katsotaan koodia IDE:llä
-
 
 ## Valmis!
 
@@ -361,5 +357,4 @@ Mikäli haluat kehittää omaa sovellustasi, voit aloittaa sen tältä pohjalta.
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-2.1-cypress">2.1 Cypress-käyttöliittymätestaus</a></p>
-
+<p align=right>Seuraavaksi: <a href="FI-2.1-cypress.md">2.1 Cypress-käyttöliittymätestaus</a></p>
