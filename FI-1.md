@@ -48,17 +48,6 @@ Nyt ollaan projektin päätasolla. Katsotaanpa vähän ympärille.
 ><img src="images/summer-essentials-icon-set/summer/retina/summer-18@2x.png" width=40 /> *Käydään läpi hakemistorakennetta kurssin aikana.*
 
 
-## Projektin aktivointi
-
-```
-$ npm run activate
-```
-
-Tämä komento yhdistää paikallisen hakemistosi tiettyyn Firebase-projektiin.
-
->Tarkemmat ohjeet ovat projektin [README](https://github.com/akauppi/GroundLevel-firebase-es/blob/master/README.md)-tiedostossa.
-
-
 ## Ylätason riippuvuuksien haku
 
 ```
@@ -71,6 +60,19 @@ Näin päästään tilanteeseen, jossa:
 
 - yhteisten työkalujen versio on mainittu yhdessä paikassa
 - alapaketit ovat melko itsenäisiä omien työkalujensa suhteen
+
+
+## Projektin aktivointi
+
+>Jos et vielä ole tehnyt komentoa `npx firebase-tools login`, tee se nyt.
+
+```
+$ npm run activate
+```
+
+Tämä komento yhdistää paikallisen hakemistosi tiettyyn Firebase-projektiin.
+
+>Tarkemmat ohjeet ovat projektin [README](https://github.com/akauppi/GroundLevel-firebase-es/blob/master/README.md)-tiedostossa.
 
 
 ## Käännetään ja "deployataan" backend
@@ -153,7 +155,9 @@ Poistat siis `functions` deploymentin.
 
 Esimerkkisovellus käyttää Cloud Function:ia käyttäjätietojen siirtämiseen yhdestä tietotaulusta toiseen, taustalla. Tämän voi jättää tekemättä (ja se taitaa olla tällä hetkellä rikki, joka tapauksessa... 🚨🪤).
 
-Voit edelleen tehdä *paikallisesti* Cloud Function:eilla tehtäviä ja tutustua niihin. Ainoastaan niiden pilveen vienti vaatii projektin noston Blaze-tasolle. Mitään muuta hyötyä Blaze-tasosta ei oikeastaan alkuvaiheessa ole.
+Voit edelleen tehdä *paikallisesti* Cloud Function:eilla tehtäviä ja tutustua niihin. Ainoastaan niiden pilveen vienti vaatii projektin noston Blaze-tasolle. Mitään muuta hyötyä Blaze-tasosta ei sovelluksen alkuvaiheessa ole.
+
+>Tarvitset Blaze-tasoa vasta, jos Spark-tason ilmaisrajat tulevat vastaan. ks. [Firebase Pricing plans](https://firebase.google.com/pricing)
 
 ---
 

@@ -1,9 +1,11 @@
 Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 
-# 1. 0:sta täyteen vauhtiin! (osa 2)
+# 1 0:sta täyteen vauhtiin! 
+
+## 1.1 Frontti pilveen
  
-## Paketoidaan itse frontti
+## Paketoidaan frontti
 
 Vaihdetaan `packages/app` -sisarpakettiin:
 
@@ -39,12 +41,12 @@ Sovelluksemme kokonaiskoko (poislukien `.js.map`-tiedostot) on tässä vaiheessa
 Tässä vaiheessa mukana ovat:
 
 - fronttimme logiikka ja olemus (ulkonäkö)
-- Vue.js UI-kirjasto
-- muut käyttämämme kirjastot, <u>paitsi Firebase</u>
+- Vue.js 3 UI-kirjasto
+- muut käyttämämme kirjastot, paitsi Firebase
 
-Firebase tulee mukaan seuraavassa vaiheessa, jossa paketoimme tuotoksen pilveen vientiä varten. 
+>Firebase on käytössä tälläkin tasolla, mutta se jätetään tarkoituksella sivuun paketoinnista, koska myös `app-deploy-ops` tarvitsee sen ominaisuuksia. Jos paketoisimme sen mukaan, ei ylempi taso välttämättä saisi tarvitsemiaan funktioita, koska "tree shaking" karsii käyttämättömän koodin pois. Näin Firebase:n osalta paketointi (ja "tree shaking") tapahtuu siis vasta tuotantobuildissä.
 
->*Tällainen kahtiajako ei ole yleinen*, vaan yleensä sovelluksen kehitys ja sen operointiin liittyvät asiat ovat samassa koodissa. Tästä on kuitenkin repon tekijän mielestä haittaa, ja [SRE](https://sre.google)-ajattelumaailman (Service Reliability Engineering) pohjalta hän halusi eristää operoinnin hallinnan sovelluksen itsensä olemuksesta.
+Kahtiajako sovelluksen *kehitykseen* ja *tuotantoon vientiin* ei kurssin pitäjän käsityksen mukaan ole fronttipuolella kovin yleistä, vaan sovelluksen kehitys ja sen operointiin liittyvät asiat pidetään yleensä samassa koodissa. Tästä on kuitenkin haittaa. Pelkässä sovelluskehityksessä on jo ihan riittävästi "liikkuvia osia”. Jakamalla asiat eri aliprojekteihin saadaan vähennettyä kompleksisuutta - ja siitä ohjelmoinnissa oikeastaan aina pohjimmillaan on kyse! :)
 
 Siirrytään siis frontin päällystykseen.
 
