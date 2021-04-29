@@ -38,7 +38,91 @@ Katsotaan hakemiston sisältöä hetki IDE:ssä:
 
 ><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=40 /> *Käydään läpi tämän tason tiedostot / hakemistot*
 
-<!-- hidden
+
+**`package.json`**
+
+Aina node-moduuleilla on parasta vilkaista `package.json` ensin. Mitä riippuvuuksia, mitä komentoja, `files` ja `exports` -kentät.
+
+**`App`**
+
+sisältää päätason Vue-komponentin ja sovelluksessa kaikkialla näkyvät osaset (esim. login)
+
+**`pages`**
+
+sisältää eri tilanteissa näkyvän sisällön. Vue Routing määrittää, mikä näistä on näytöllä.
+
+**`data`**
+
+sisältää Firestore -tietokannan sitomisen Vue:n (tai kulloisenkin UI-alustan) reaktiivisiksi muuttujiksi.
+
+**`firebase`, `tools`**
+
+tarpeellisia työkaluja, jotta kokonaisuus pysyisi pystyssä.
+
+**`app.js` etc.**
+
+Juuritasolla on aplikaation käyntiin laittamiseksi tarvittavia tiedostoja: `app.js`, `router.js`, `user.js`. Ne eivät sisällä kovin sovelluskeskeistä asiaa, vaan se on Vue-komponenteissa.
+
+
+## Vue-komponentit
+
+Hakemistossa `App` (päätaso) ja `pages` (sovelluksen sisältö) on Vue-komponentit, jotka määräävät mitä sovellus tekee ja miltä se näyttää. 
+
+*Pidetään UI ja IDE rinnakkain auki.*
+
+*Katsotaan esim. ylävasemman ("YOUR LOGO HERE!") elementin sisältöä selaimessa (oikea klikki > `Tarkista`).
+
+![](images/part2/ui-top-left.png)
+
+*Etsitään tuo lähdekoodista*
+
+*Käydään komponentti läpi*
+
+- Vue-komponentit käsittävät HTML:n (`template`), CSS:n `style` ja ohjelmapuolen `script`.
+
+  - style:t ovat yleensä `scoped`, eli eivät vuoda toisiin komponentteihin. Tämä lyhentää myös niiden määrittelyä.
+  - osiot voivat olla missä vain järjestyksessä mutta template-style-script on usein käytetty
+  - komponentin skriptin lopussa on `export default { ... }`, jonka kentät ovat määrämuotoisia
+
+![](images/part2/app-logo-src.png)
+
+Tämä on yksinkertainen komponentti. 
+
+Katsotaan toista.
+
+*Valitse yksi kerrallaan ja käydään läpi:*
+
+- yläoikean käyttäjän nimen näyttävä komponentti (jos olet kirjautuneena)
+- `pages/Home/index.vue` eli alkunäyttö
+
+>Näillä kierroksilla luodaan huomiota esim. `v-if` ja `v-for` -rakenteisiin, eli siihen, miten Vue näkyy lähdekoodissa.
+
+<!-- -->
+
+>Samoin huomiota koodin reaktiivisuuteen (esim. `Home/index.vue`, joka käyttää `activeProjects` -funktiota näyttääkseen ne projektit, jotka ruudulla näkyvät.
+>
+>- mistä projektit tulevat?
+>- miten ne muokataan lennossa Firebase:n client:sta Vue:n `Ref`:ksi
+>
+>
+
+*Mikä on `Ref`? (jos luet tätä yksikseen, katso Vue.js 3 API Reference > [https://v3.vuejs.org/api/refs-api.html](Refs)*
+
+Reaktiivinen ohjelmointi sallii muuttuvan tiedon esittämisen deklaratiivisena. Kyse on samasta asiasta kuin taulukkolaskentaohjelmissa. Voidaan viitata soluun ja solu ei tiedä, moniko siihen viittaa. Kun solun arvo muuttuu, viittaukset muuttuvat automaattisesti - ilman erityistä ohjelmointia.
+
+>Käytännössä tässä kohdin siis "vain" sukelletaan pitkin koodia ja katsotaan sen eri nurkkia kuin koralliriuttaa.
+>
+>Pedagogisena puolena on opettaa Vue.js 3 näyttämällä sitä käytännössä.
+
+Voit myös:
+
+- avata emulaattorin UI:n (`localhost:4000`) ja näyttää, miltä tiedot siellä näyttävät.
+- näyttää `local/docs.js`, josta näytöllä näkyvät alkutiedot löytyvät.
+
+
+
+
+<!-- pois?
 **`package.json`**
 
 Katsotaan, mitä se on syönyt. Sisältää skriptit:
@@ -354,6 +438,9 @@ Näin saame aikaan paketin (ryhmän ES-moduleita), jotka voidaan antaa `app-depl
 
 Mikäli haluat kehittää omaa sovellustasi, voit aloittaa sen tältä pohjalta. Kurssin jatkokerrat käsittelevät sitä, miten sovellus pakataan tuotantokäyttöön ja miten veppisovellusta seurataan (ja parannetaan) sen ollessa "kentällä". 
 
+## Lisäaineistoa
+
+- [Basics of Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#basics-of-composition-api) (Vue.js docs)
 
 ---
 
