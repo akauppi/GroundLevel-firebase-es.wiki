@@ -201,5 +201,4 @@ Työt tulee tehdyksi. Testit nopeuttavat etenemistäsi - eivät hidasta sitä.
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-3.md">Front-endin tuotantopaketointi ja toimitus</a></p>
-
+<p align=right>Seuraavaksi: <a href="FI-3">Front-endin tuotantopaketointi ja toimitus</a></p>

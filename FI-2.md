@@ -292,4 +292,4 @@ Kurssin jatkokerrat käsittelevät sitä, miten sovellus pakataan tuotantokäytt
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-2.1-cypress.md">2.1 Cypress-käyttöliittymätestaus</a></p>
+<p align=right>Seuraavaksi: <a href="FI-2.1-cypress">2.1 Cypress-käyttöliittymätestaus</a></p>

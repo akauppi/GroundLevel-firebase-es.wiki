@@ -235,5 +235,5 @@ Oletamme, että sinulla on perustiedot web-sivujen perustekniikoista. Näitä vo
 
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-0.2-Cypress.md">0.2 Cypress-valmistelut</a></p>
+<p align=right>Seuraavaksi: <a href="FI-0.2-cypress">0.2 Cypress-valmistelut</a></p>
 

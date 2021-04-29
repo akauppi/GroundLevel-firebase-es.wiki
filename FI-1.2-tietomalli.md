@@ -107,8 +107,6 @@ On tavallaan hyvä (ja dokumenttitietokannoissa yleistä), että heti alussa jou
 
 Seuraavalla kerralla katsomme, miten web-frontti käyttää näitä tietoja, eli miten ne yhdistetään [Vue.js 3](https://v3.vuejs.org/guide/composition-api-introduction.html):n reaktiivisiksi tietorakenteiksi.
 
-<!--
 ---
 
-<p align=right>Seuraavaksi: <a href="FI-2">2 Frontti / Vue.js 3</a></p>
--->
+<p align=right>Seuraavaksi: <a href="FI-2">2 Sovellus (front-end)</a></p>
