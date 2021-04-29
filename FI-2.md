@@ -2,9 +2,9 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 # 2. Sovellus (front-end)
 
-![](images/wikimedia/640px-PabloRey_Campo_policronico_56_Bcn_2000.jpg)
+<img src="images/wikimedia/640px-PabloRey_Campo_policronico_56_Bcn_2000.jpg" width=400 />
 
-<p align="right"><small>Kuva: <a href="https://commons.wikimedia.org/wiki/Main_Page">Wikimedia Commons</a>, CC BY-AS 4.0</small></p>
+<small>Kuva: <a href="https://commons.wikimedia.org/wiki/Main_Page">Wikimedia Commons</a>, CC BY-AS 4.0</small>
 
 Tällä kurssikerralla:
 
@@ -97,350 +97,198 @@ Katsotaan toista.
 
 >Näillä kierroksilla luodaan huomiota esim. `v-if` ja `v-for` -rakenteisiin, eli siihen, miten Vue näkyy lähdekoodissa.
 
-<!-- -->
 
->Samoin huomiota koodin reaktiivisuuteen (esim. `Home/index.vue`, joka käyttää `activeProjects` -funktiota näyttääkseen ne projektit, jotka ruudulla näkyvät.
->
->- mistä projektit tulevat?
->- miten ne muokataan lennossa Firebase:n client:sta Vue:n `Ref`:ksi
->
->
+### Reaktiivisuus
 
-*Mikä on `Ref`? (jos luet tätä yksikseen, katso Vue.js 3 API Reference > [https://v3.vuejs.org/api/refs-api.html](Refs)*
+[Reaktiivinen ohjelmointi](https://fi.wikipedia.org/wiki/Reaktiivinen_ohjelmointi) (Wikipedia)
 
-Reaktiivinen ohjelmointi sallii muuttuvan tiedon esittämisen deklaratiivisena. Kyse on samasta asiasta kuin taulukkolaskentaohjelmissa. Voidaan viitata soluun ja solu ei tiedä, moniko siihen viittaa. Kun solun arvo muuttuu, viittaukset muuttuvat automaattisesti - ilman erityistä ohjelmointia.
+Web-sovelluksen kohdalla reaktiivisuus tarkoittaa esim. sitä, että tietokannassa tapahtuvat muutokset reititetään sovelluksen läpi ruudulla ilman varsinaista aktiivista ohjelmointia. Reitti laitetaan pystyyn ja sen jälkeen UI vain maagisesti päivittyy, jos taustajärjestelmän tiedot muuttuvat.
 
->Käytännössä tässä kohdin siis "vain" sukelletaan pitkin koodia ja katsotaan sen eri nurkkia kuin koralliriuttaa.
->
->Pedagogisena puolena on opettaa Vue.js 3 näyttämällä sitä käytännössä.
+Jokainen moderni web-kehitysalusta tukee reaktiivisuutta, tosin kukin omalla tavallaan.
 
-Voit myös:
+<!-- tbd. miten React hoitaa reaktiivisuuden? (joltain, joka tietää asiasta.. :) )
+-->
 
-- avata emulaattorin UI:n (`localhost:4000`) ja näyttää, miltä tiedot siellä näyttävät.
-- näyttää `local/docs.js`, josta näytöllä näkyvät alkutiedot löytyvät.
+- Vue.js 3 tarjoaa [Ref](https://v3.vuejs.org/api/refs-api.html) ja [Reactive]() -oliot.
 
+Nämä eroavat toistaan siten, että:
 
+- [`Ref`](https://v3.vuejs.org/api/refs-api.html#ref)
+  - voi käyttää kaikille tietotyypeille
+  - varsinainen arvo luetaan/asetetaan `.value` -syntaksilla
+  - `template`-osassa (HTML) `.value`:n voi jättää pois; JavaScriptissä se tarvitaan aina
 
+- [`Reactive`](https://v3.vuejs.org/api/basic-reactivity.html#reactive)
+  - voi käyttää vain objekteille: `reactive({ count: 0 })`
+  - kenttiä voi käyttää suoraan (`.count`), myös JavaScript-puolella
 
-<!-- pois?
-**`package.json`**
+`Reactive` ja `Ref` ovat kuin kaksi eri ohjelmointirajapintaa samaan asiaan, ja on kurssin pitäjän mielestä vähän vaivauttavaa, että tarjolla on molemmat. Missään ei suoraan sanota, milloin toinen olisi toista parempi.
 
-Katsotaan, mitä se on syönyt. Sisältää skriptit:
+Esimerkkisovelluksessa päädyttiin käyttämään vain `Ref`:jä.
 
-- `dev`
-- `test`
-- `lint`
-- `build`
-
-Hakee (on hakenut) riippuvuudet:
-
-- `@firebase/app|auth|firestore|...`
-- `aside-keys`
-- `vue`
-- `vue-router`
-
-On linkattu käyttämään seuraavia hakemistoja ja kehitystyökaluja (`devDependencies`):
-
-- `../backend`
-- `../../tools/firebase-prime`
-- `../../tools`
-- `concurrently`
-- `cypress`
-- `eslint`
-- `vite`
-
-Tämä antaa jo näkemyksen siihen, miten kyseinen node-projekti on rakennettu ja mitä sillä "voi tehdä".
-
-*On suositeltavaa kerätä tietyn hakemiston komennot yhteen paikkaan, tässä `package.json`. Näin itselläkin pysyy paremmin järki päässä!
-
-**`README.md`**
-
-README kertoo, mitä projektin kehittäjän mielestä sinun (tai hänen itsensä) on hyvä tietää kyseisestä alihakemistosta.
-
-Luetaan se läpi. 
-
-Hyvä `README` on ytimekäs mutta luettava.
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-16@2x.png" width=40 /> *Onko kaikilla sopiva Markdown -editori käytössään?*
+>Tarkemmin sanottuna `shallowRef`, jolloin objektimuotoisen arvon alakentät eivät ole reaktiivisia. Ero on pieni - käytännössä `shallowRef` on kevyempi.
 
 ---
 
-Katsotaan README:tä ensin sen rakenteen kannalta:
+Tarkastellaan, miten reaktiivisuus näkyy esimerkkiohjelmassa.
 
-- Requirements
-- Getting started
-- (Two development workflows)
-- (Tuning Security Rules)
-- (Linting)
-
-Alussa kerrotaan, mitä työkaluja pitää olla ja pyritään nopeasti liikkeelle. Keskivaiheessa annetaan tarkempia ohjeita (niiden sisällöllä ei nyt ole väliä).
-
-- Introducing Cypress
-- Testing
-- Give feedback!
-- Contribution
-
-On *taito* dokumentoida lyhyesti.
-
-Dokumentoimatta jättäminen taas tuhlaa aikaa - joku joutuu etsimään asiat lähdekoodista.
-
-Kyse on siis tavallaan *mukavuuden optimoinnista*, keskipitkän aikavälin yli. 😜
-
----
-
-**`CHANGELOG.md`**
-
-- Mitä viimeksi on muuttunut?
-
-Tässä yhteydessä voisi vilkaista myös [GitHub Issues](https://github.com/akauppi/GroundLevel-firebase-es/issues).
-
-
-## Varsinainen lähdekoodi
-
-![](images/part2/ide-src-folder.png)
-
-Ydin tuntuu helposti hukkuvan tuolle keskelle.
-
-`src`-hakemistossa on itse *sovelluksen* lähdekoodi.
-
-Tämä on siis *se juttu*, jossa päätät, miltä sovellus näyttää ja mitä se tekee.
-
-Käynnistetään sovellus ja pidetään samalla sen lähdekoodi saatavilla. Tehdään joitain muutoksia.
-
-```
-$ npm run dev
-...
-[init] Creating users...
-[init] Creating... { uid: 'dev', displayName: 'Just Me' }
-[init] 
-[init]   vite v2.2.1 dev server running at:
-[init] 
-[init]   > Local:    http://localhost:3000/
-[init]   > Network:  http://192.168.1.62:3000/
-[init] 
-[init]   ready in 342ms.
-[init] 
-```
-
->Huomaa, että käynnistyskomentomme loi yhden käyttäjän. Se myös tuuppasi Firestore:en pohjatiedot. Nämä ovat `local`-hakemistossa ja niitä voi muokata mieleisikseen. Ne vaikuttavat vain kehityskokemukseen - eivät testeihin tai pilvessä operoitavaan sovellukseen.
-
-Katsotaan samalla tavalla tämän `src`-haaran sisältö, kauttaaltaan (napsi kaikki puuhaarat auki):
-
-![](images/part2/ide-src-folder-all.png)
-
-><img src="images/summer-essentials-icon-set/essentials/retina/essentials-08@2x.png" width=40 /> Nyt pysähdytään. 
+><img src="images/summer-essentials-icon-set/summer/retina/summer-12@2x.png" width=40 /> *Sukelletaan koodiin*
 >
->Mitä huomaat tuosta listasta ihan päältä?
-
-<_!-- Vue-tiedostot
-Juuren /tools, /firebase ja /data -hakemistot
---_>
-
-Tämän kuvan voisi vaikka printata paperille. Sen verran olennainen se kurssille on.
-
-Repon tekijä on pyrkinyt jakamaan koodin loogisiin kokonaisuuksiin. Ei liian isoihin, ei liian pieniin. 
-
->Nämä ovat vain hänen käytäntöjään, eivät esim. Vue.js:ään liittyviä. 
-
-Havaintoja:
-
-- Osa tiedostoista on `.vue` -päätteisiä. Ne sisältävät käyttöliittymäkomponentin.
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=40 />Katsotaas yhtä. Mikä niistä avataan?
-
->Katsotaan selaimesta ([http://localhost:3000?user=dev](http://localhost:3000?user=dev)) sovellusta. Löydätkö kyseisen komponentin?
-
->Muuta IDE:ssä komponentin lähdekoodia jotenkin. Mitä selaimessa tapahtuu?
-
-Osa lähdekoodista on `.js`-tiedostoja. Nämä ovat apuvälineitä Vue-komponenteille.
-
-Katsotaan niistä kolmea tarkemmin.
-
-### `data/activeProjects.js`
-
-Data-hakemiston tiedostot ovat silta sovelluksen ja Firestore-datasäilön välillä.
-
-```
-const [mapRef,unsub] = collRef( collection(db, 'projects/'), where('members', 'array-contains', uid), {
-  conv: (v) => v.removed ? null : v    // filter out removed already at the porch
-});
-}
-```
-
-Tämä aloittaa Firestore:n `projects`-kokoelman seuraamisen, niiltä osin (`"where"`) kuin `members`-taulukosta löytyy kyseisen käyttäjän käyttäjätunnus (`uid`).
-
-Tämä koodi on olemassa siksi, ettei sitä tarvitsisi käydä katsomassa. :) Vue.js (ja vastaavat fronttialustat) sisältävät *reaktiiviset* muuttujat. Tämä koodi näyttää kyseisen tietokantahaun sellaisena.
-
-Katsotaan asiaa käytön kannalta.
-
-![](images/part2/ide-find-usage.png)
-
-![](images/part2/ide-find-usage-found.png)
-
-```
-const [projectsRef, unsub] = activeProjects(uid);   // start following this user's projects
-
-const projectsSortedRef = computed( () => {
-  const arr = Array.from(projectsRef.value);    // [<project-id>, {..projectsC doc}]
-  return sort(arr);
-})
-```
-
->Vue.js:n `Ref`
-
-Vue.js:n `computed` kutsutaan Firestore:sta tilatun tiedon muuttuessa.
-
-Ref:n käytössä pitää muistaa `.value` (paitsi jos ollaan `.vue`-tiedoston HTML-puolella).
-
-Mitä tuolla nyt sitten kulkee? 🥸
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=40 />
->
->Lisää rivi, jolla näet `projectsRef.value`:n sen muuttuessa.
+>`pages/Home/index.vue` sisältää rivin:
 >
 >```
->console.log("!!!", { projekti: projectsRef.value })
+>const [projectsRef, unsub] = activeProjects(uid);   // start following this user's projects
 >```
-
-Mihin `projectsSortedRef` sitten menee?
-
-```
-<template v-if="projectsSorted">
-  <div>
-    YOU ARE AT HOME 🏯
-  </div>
-
-  <!_-- New button + visited projects (latest first) --_>
-  <div class="flex-container">
-    <NewTile />
-    <ProjectTile v-for="[id,projectD] in projectsSorted" :key="id" :title="projectD.title" :projectId="id" />
-  </div>
-</template>
-```
-
-`v-if` on Vue.js:n `template`-osan tapa sanoa "jos jotain, niin pidetään tämä mukana [DOM:ssa]". 
-
->Käytännössä tässä sitä käytetään latauksen odotteluun. Firestore ei tuuppaa tietojaan selaimelle ihan heti. Ennen kuin sieltä on kuultu, `projectsRef` arvo on `null` (ja niin on `projectsSorted`:nkin.
-
-`v-for="[id,projectD] in projectsSorted"` "luuppaa" projektit läpi, luoden kullekin niistä `ProjectTile`-elementin.
-
->Olennaista, että näillä on `:key` määriteltynä. Miksi?
-
-`:title` ja `:projectId` *sitovat* (bind) saamansa arvot elementin (`ProjectTile`) properteihin eli "propseihin".
-
-Lopputuloksena siis näemme... <font size=5>🙈</font>
--->
-
-<!--
-
-![](images/part2/sorted-projects-in-browser.png)
-
----
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-16@2x.png" width=40 />
 >
->Tehdään emulaattoriin yksi projekti lisää!
-
----
--->
-
-Olemme nyt tutustuneet Vue.js -komponenttiin käytännössä ja reaktiiviseen tiedon kulkuun tietokannasta selaimeen.
-
-Koko web-sovellus on kokoelma tällaisia komponentteja, alkaen itse aplikaatiosta (`src/App/index.vue`).
-
-<!--
-Seuraavaksi katsotaan kahta erityistä JavaScript-tiedostoa, jotka löytyvät tavalla tai toisella jokaisesta "single page app" (SPA) -sovelluksesta. 
-
-
-### `app.js`
-
-Tämä on sovelluksen päätaso.
-
->Katsotaan läpi, mitä se on syönyt.
-
-```
-// Initialize Vue App
-//
-const app = createApp(App);
-```
-
-```
-app.use(router);    // needed for any use of the 'router'
-```
-
-```
-app.mount('#app');
-```
-
-Tiedostossa ei ole juurikaan sovelluskohtaista asiaa. Ne on suosiolla jätetty Vue-komponentteihin (alkaen `App`:sta).
-
-
-### `router.js`
-
-Client side routing vaatii ihan oman alustuksensa.
--->
-
----
-
-*Paljon aikaisemmin, kun serverit lähettivät selaimelle sivuja, ne olivat vastuussa myös noiden sivujen osoitteista. Olet nähnyt näitä osoitteita selaimen osoitepalkissa. Joka sivu ladattiin uudelleen, mutta koska ne olivat kevyitä ja Internet ei ollut vielä kovin vanha, tämä kaikki oli mahdollista.
-
-Sittemmin Internet kasvoi, ja käyttäjät halusivat muutakin kuin taulukoita täytettäväkseen ja `Submit`-nappi painettavakseen. Tieto alkoi kulkea Ajax:na serverin ja selaimen välillä silloinkin, kun käyttäjä ei tehnyt kerrassaan mitään.
-
-Käyttäjät pitivät tästä. Lopputulemana se, mikä ennen oli "sivusto" olikin muuttunut "sovellukseksi". Sovellus osasi käynnistää itsensä nopeasti ja ladata lisää ominaisuuksia matkan varrella, jos niille oli tarvis. Serveri ei kuitenkaan enää määrännyt osoitepalkissa näkyvistä reiteistä. Selain teki nyt sen.*
-
----
-
-Jotain tuollaista...
-
-Katsotaan, mitä reittejä (route) esimerkkisovellus tuntee. 
-
-Paina yhtä projektilaatikkoa.
-
-Selaimen osoitekenttään tulee jotain sellaista kuin:
-
-```
-http://localhost:3000/projects/1
-```
-
-Todellisuudessa `1` tilalla olisi jokin Firestore:sta löytyvä projektin tunnus, kuten `0dyE0HDZvi1L5DpcXjv2`. Nyt `1` tulee meidän kehityksen pohjadatasta (`local/docs.js`).
-
-Kun *vanhassa mallissa* tämä olisi tarkoittanut uuden sivun lataamista (ja välkähdystä, kun se rendataan selaimessa näkyviin), nyt siirtymä on huomaamaton. Mitään siihen liittyvää tietoa ei kulje palvelimen (hosting) ja selaimen välillä. Tietokannan ja selaimen välillä tietoa voi sen sijaan siirtyä - tai sitten ei.
-
-#### Reittien suunnittelu!
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-12@2x.png" width=40 />
+>`activeProjects` löytyy `data/activeProjects.js`:tä
 >
->Miksi reittien suunnittelu on tärkeää myös SPA-sovelluksissa?
+><details><summary>`activeProjects` -määrittely</summary>
+><pre>
+>function activeProjects(uid) {    // (string) => Ref of Map of <project-id> -> { ..projectsC doc }
+>  // Firestore does not allow '.where()' on missing fields (Mar 2021); we want projects without '.removed'.
+>  // Let them come and skip the ones not wanted.
+>  //
+>  const [mapRef,unsub] = collRef( collection(db, 'projects/'), where('members', 'array-contains', uid), {
+>    conv: (v) => v.removed ? null : v    // filter out removed already at the porch
+>  });
+>  return [mapRef,unsub];
+>}
+></pre></details>
+>
+>`collection` ja `where` määrittelevät, mitä Firestore:n osaa seurataan. `collRef` on apukoodia, joka kuuntelee Firestorea ja muuttaa kuulemansa Vue.js:n `Ref`:ksi.
+>
+>`unsub` on funktio, jota pitää kutsua, jos sovellus ei enää ole kiinnostunut seuraamaan tietokantaa (esim. sovelluksen sisäistä näkymää vaihdettaessa).
 
-<!--
-V: - mahdollisuus linkata niihin suoraan; 
-		tallettaa kirjanmerkeiksi tai jakaa muille
-	- pääsyn hallinta
+<!-- lisätieto
+Vue.js:ssä `unsub` pitää välittää erillisenä funktioina - joissain sovellusalustoissa (Svelte) keskeyttäminen sisältyy reaktiivisen komponentin rajapintaan.
 -->
 
-#### Se kooditiedosto
+><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=40 /> *Sorkitaan dataa!*
+>
+>Nyt, kun tiedämme mistä `Ref` saa tietonsa, voidaan kokeilla:
+>
+>- avata emulaattorin UI:n (`localhost:4000`) ja muuttaa siellä tietoja 
+>   Voit riskittä lisätä, poistaa, vaihtaa tietoja. Päivittyykö sovelluksen UI vastaavasti?
 
-VAROITUS!
+Tekemäsi muutokset ovat käytössä niin kauan, kunnes käynnissä oleva emulaattori (`npm run dev`) suljetaan.
 
-Vue Router -koodi on aika kryptistä. Riittää, kun ymmärtää siitä suurimman osan ja osaa lisätä uusia reittejä / muuttaa niitä, tarpeen tullen.
+Uudella käynnistyksellä alkutiedot luetaan uudestaan (ks. `local/docs.js`).
+
+
+---
+
+Olemme nyt tutustuneet Vue.js -komponentteihin käytännössä ja reaktiiviseen tiedon kulkuun tietokannasta selaimeen.
+
+Seuraavaksi katsotaan, miten selain ylipäänsä päätyy käyttämään ensimmäistä komponenttiaan.
+
+
+## `app.js`, `router.js`
+
+`src`-hakemiston juureen on jätetty joitain ohjelmatiedostoja. 
+
+Nämä ovat pääosin sovelluksen logiikasta (joka elää Vue-komponenteissa) riippumattomia, mutta tarpeellisia, jotta kaikki toimii.
+
+**`app.js`**
+
+Tämä sisältää sovelluksen "entry point"in. `init`-funktiota kutsutaan, kun Firebase on saatu käyntiin, joten sovelluksella on jo tietty toimintaympäristö valmiina käynnistyessään (tämä yksinkertaistaa sen koodia).
+
+Lisäksi tämä taso lataa Vue.js:n komponenttipuun (`createApp(App)`) ja käynnistää routtauksen hallinnan (`app.use(router)`).
+
+**`router.js`**
+
+Tämä on kenties lähdekooditiedostoista maagisin. Lukemalla [Vue Router Guide](https://router.vuejs.org/guide/):n kahteen tai viiteen kertaan voi *ehkä* saada käsitystä yksityiskohdista (kurssin pitäjä on vähän tuskastunut tämän kulman kanssa..).
+
+Olannaisinta on ymmärtää selainpuolisen routtauksen *konsepti* (seuraavassa kappaleessa).
+
+Käytännössä tämä osa tiedostosta on se sovelluksen kannalta olennaisin (kommentit poistettu):
+
+```
+const routes = [
+  rLocked('/', Home ),
+  rOpen('/', HomeGuest, { name: 'Home.guest' }),
+  rLocked('/projects/:id', Project),   // '/projects/<project-id>[&user=...]'
+  { path: '/index.html', redirect: '/' },
+  rOpen('/:pathMatch(.*)', NotFound )
+];
+```
+
+Tämä määrittelee seuraavat reitit:
+
+- `/` päänäyttö
+- `/` vierailijanäyttö (kun käyttäjä ei ole kirjautunut)
+- `/projects/:id` tietyn projektin sisältö
+
+Lisäksi `index.html` ohjautuu päänäyttöön ja muille reiteille näytetään 404-ruutu.
+
+
+## Selainpään routtaus
+
+Aloitetaanpa tarinalla.
+
+---
+
+<i>Paljon aikaisemmin, kun serverit lähettivät selaimelle sivuja, ne olivat vastuussa myös noiden sivujen osoitteista. Olet nähnyt näitä osoitteita selaimen osoitepalkissa. Joka sivu ladattiin uudelleen, mutta koska ne olivat kevyitä ja Internet ei ollut vielä kovin vanha, tämä kaikki oli mahdollista.
+
+Sittemmin Internet kasvoi, ja käyttäjät halusivat muutakin kuin taulukoita täytettäväkseen ja `Submit`-napin painettavakseen. Tieto alkoi kulkea Ajax:na serverin ja selaimen välillä silloinkin, kun käyttäjä ei tehnyt kerrassaan mitään.
+
+Käyttäjät pitivät tästä. Lopputulemana se, mikä ennen oli "sivusto" olikin muuttunut "sovellukseksi". Sovellus osasi käynnistää itsensä nopeasti ja ladata lisää ominaisuuksia matkan varrella, jos niille oli tarvis. Serveri ei kuitenkaan enää määrännyt osoitepalkissa näkyvistä reiteistä. Selain teki nyt sen.
+</i>
+
+---
+
+Selain on siis vastuussa siitä, mitä tapahtuu, kun palvelimelta pyydetään esim. `sun.sovellus.com/projekti/5207`.
+
+Tällöin tapahtuu seuraavaa:
+
+- Firebase hosting (tai kuka domainia `sun.sovellus.com` hostaakin, lähettää selaimelle `index.html`:n.
+
+   > Miksi `index.html`? 
+
+   Koska selaimella ei ole vielä tietoa sovelluksesta. Voi olla, että käyttäjä sai linkin kaveriltaan tai netistä, eikä ole koskaan aiemmin käyttänyt sovellusta. Serveri siis "pelaa varman päälle" ja lähettää saman paketin riippumatta syvemmästä reitistä.
+
+- Selain saa `index.html`:n ja kerää siinä mainitut skriptit jne. ja käynnistää sovelluksen.
+
+- Sovelluksen sisäinen reititin (Vue Router) havaitsee pyydetyn polun (`/projekti/5207`) ja katsoo, löytyykö sitä vastaava Vue-komponentti.
+
+   Tässä vaiheessa tulee mm. autentikaatio mukaan. Jos polkuun pääsy on suojattu (ks. yllä `rLocked`-funktio), ja kyseinen käyttäjä ei ole autentikoitunut(\*), hänet ohjataankin ensin autentikoitumaan ja *sen jälkeen* pyytämälleen sivulle.
+   
+   <small>(*) Tämä taas selviää esim. selaimen sisäisen, saittikohtaisen muistin perusteella. Firebase Auth tallettaa viimeaikaiset autentikoinnit IndexedDB -kantaan, mutta muitakin vaihtoehtoja on. (kurssin kannalta liian syvillä vesillä.. 🏊‍♂️🦈)</small>
+
+- Jos Vue-komponentti löytyy, Vue Router päivittää selaimen `router-view` -tagin sisältämään sen. Tämä tag löytyy aina jostain Vue-ohjelmassa (esimerkissä `App/index.vue`).
+
+><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=40 /> *Paina sovelluksen 'Jolly Jumper' -projektia*
+>
+>*Mitä tapahtuu? Mitä tiedät edellä olevan suhteen tapahtuneen?*
+
+>Voidaan myös lisätä `debugger;` -komento johonkin kohtaan reitityksen koodia ja katsoa, miten selaimen suoritus pysähtyy sinne.
+
+
+### Reittien merkitys
+
+Reittien suunnittelulla on myös syvempi merkitys. Ne ovat osa sovelluksen käyttäjälle näkyvää rajapintaa.
+
+Otetaan esimerkiksi `/projekti/5207`. Käyttäjä voi sen avulla:
+
+- kiinnittää suoran linkin selaimen kirjanmerkkeihin
+- jakaa linkin esim. sähköpostin tai pikaviestimen välityksellä muille
+
+Sovellusta suunnitellessa kannattaakin jo alussa miettiä, miten se jakautuu eri osioihin ja mitkä niistä ansaitsevat ovan reittinsä.
+
+>Vinkki: Jos päädyt vaihtamaan reittejä matkan varrella, voit käyttää `redirect` -toimintaa niin, että vanhatkin reitit toimivat (jos mahdollista). Näin käyttäjien kirjanmerkit pysyvät toiminnassa pitempään.
 
 
 ## Valmis!
 
-Tämä riittää lähdekoodiin tutustumiselle. Loput tiedostot toistavat samoja rakenteita, mitä tässä kävimme läpi.
+Tämä riittää lähdekoodiin tutustumiselle.
 
-Seuraavaksi katsomme:
+Mikäli haluat kehittää omaa sovellustasi, voit aloittaa sen tältä pohjalta. Tee muutoksia lähdekoodiin, ja tutustu Vue.js:n dokumentointiin siinä sivussa.
 
-- Cypress -käyttöliittymätestaus
-- Sovelluksen rakentaminen Vite:lla
+Kurssin jatkokerrat käsittelevät sitä, miten sovellus pakataan tuotantokäyttöön, toimitetaan pilveen ja miten sitä seurataan (ja parannetaan) sen ollessa jo käyttäjien saatavilla. 
 
-Näin saame aikaan paketin (ryhmän ES-moduleita), jotka voidaan antaa `app-deploy-ops` -sisarprojektille vietäväksi tuotantoon ja siellä seurattavaksi.
-
-Mikäli haluat kehittää omaa sovellustasi, voit aloittaa sen tältä pohjalta. Kurssin jatkokerrat käsittelevät sitä, miten sovellus pakataan tuotantokäyttöön ja miten veppisovellusta seurataan (ja parannetaan) sen ollessa "kentällä". 
-
-## Lisäaineistoa
+**Lisäaineistoa:**
 
 - [Basics of Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#basics-of-composition-api) (Vue.js docs)
+- [Vue Router (v4)](https://next.router.vuejs.org) (Vue Router docs)
 
 ---
 

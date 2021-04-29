@@ -46,7 +46,59 @@ Hyvä!
 - katsotaan kaikki testit läpi, pala palalta
 -->
 
->*Kokeillaan ajaa testit järjestelmän selaimella. Mitä tapahtuu? Miten tämä eroaa Electronilla ajosta?*
+## Interaktiivinen testaus
+
+Testit on jaettu `cypress`-alihakemistossa "tarinansa" (user story) mukaan:
+
+```
+cypress
+├── anonymous           # case, jossa käyttäjällä ei ole tunnusta
+│   └── guest.spec.js
+├── commands
+│   └── index.js
+├── joe                 # tunnuksella olevan käyttäjän tekemisiä
+│   └── signInAs.spec.js
+└── users.js
+```
+
+`users.js` ja `commands` sisältävät testien suorittamisen yleisiä työkaluja.
+
+>Huom: Cypressin oletusnimeämiskäytäntö on erilainen. Siinä testit ovat `cypress/integration`-hakemistossa ja komennot `cypress/support`:n alaisuudessa.
+
+### Joe
+
+- Avaa IDE:en `cypress/joe/signInAs.spec.js`
+
+><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=30 /> *Mitä oletat testikoodin perusteella testattavan?*
+
+- Ajetaan testi
+
+![](images/part2/cypress-joe-test.png)
+
+- Tutustutaan time travel:iin (levitoi hiirellä testirivien päällä)
+- ..ja tietyn testin kiinnittämiseen (pin down)
+
+
+### Anonymous
+
+- Sama `cypress/anonymous/guest.spec.js`:lle.
+
+>Tässä testissä on lisäjännitteenä se, että testattava pala on "web component". Miten se vaikuttaa testikoodiin?
+
+
+## Kaikkien testien ajo kerralla
+
+Testipohjaisessa kehittämisessä sinulla on auki yksi testi, jota (ja sovelluksen koodia) viilaat. Kokonaan toinen tapa ajaa testit on ajaa ne kaikki kerralla.
+
+```
+$ npm test
+```
+
+><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=30 /> *Kokeillaan.*
+
+Tätä tapaa käytetään yleensä CI/CD:ssä tarkistamaan, että "tavara on kunnossa" ennen esim. version toimittamista pilveen. Näin kehittäjän testit ja tuotannon testit nivoutuvat yhteen!
+
+![](images/part2/npm-test-summary.png)
 
 
 ## Cypressin TL;DR
@@ -95,65 +147,6 @@ Lisäherkkuina Cypress tarjoaa:
 - 🍧 aikamatkailun testin askelten yli - näet, mitä ruudulla milloinkin oli!
 - 🍰 kuvat tai videot selaimen sisällöstä! (esim. vain testeistä, jotka eivät menneet läpi)
 
-
-## Testit
-
-Testit on jaettu `cypress`-alihakemistossa "tarinansa" (user story) mukaan:
-
-```
-cypress
-├── anonymous           # case, jossa käyttäjällä ei ole tunnusta
-│   └── guest.spec.js
-├── commands
-│   └── index.js
-├── joe                 # tunnuksella olevan käyttäjän tekemisiä
-│   └── signInAs.spec.js
-└── users.js
-```
-
-`users.js` ja `commands` sisältävät testien suorittamisen yleisiä työkaluja.
-
->Huom: Cypressin oletusnimeämiskäytäntö on erilainen. Siinä testit ovat `cypress/integration`-hakemistossa ja komennot `cypress/support`:n alaisuudessa.
-
-<!-- hmm.. ehkä ajettiin jo testit
-Testejä voi jatkossa olla enemmän. Ajetaan nyt ne, mitkä löytyvät.
-
-### Joe
-
-- Avaa IDE:en `cypress/joe/signInAs.spec.js`
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=30 /> *Mitä oletat testikoodin perusteella testattavan?*
-
-- Ajetaan testi
-
-![](images/part2/cypress-joe-test.png)
-
-- Tutustutaan time travel:iin (levitoi hiirellä testirivien päällä)
-- ..ja tietyn testin kiinnittämiseen (pin down)
-
-
-### Anonymous
-
-- Sama `cypress/anonymous/guest.spec.js`:lle.
-
->Tässä testissä on lisäjännitteenä se, että testattava pala on "web component". Miten se vaikuttaa testikoodiin?
--->
-
-## Kaikkien testien ajo kerralla
-
-Testipohjaisessa kehittämisessä sinulla on auki yksi testi, jota (ja sovelluksen koodia) viilaat.
-
-Kokonaan toinen tapa ajaa testit on ajaa ne kaikki kerralla.
-
-```
-$ npm test
-```
-
-><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=30 /> *Kokeillaan.*
-
-Tätä tapaa käytetään yleensä CI/CD:ssä tarkistamaan, että "tavara on kunnossa" ennen esim. version toimittamista pilveen. Näin kehittäjän testit ja tuotannon testit nivoutuvat yhteen!
-
-![](images/part2/npm-test-summary.png)
 
 ## Cypress:in kanssa varottavaa
 
