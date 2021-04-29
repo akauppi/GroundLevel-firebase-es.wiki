@@ -4,7 +4,7 @@
 
 Hacklab Helsinki kevään 2021 `#web-kehitys` -kurssin sivu.
 
-Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua 2.6. asti, ehkä pari kertaa yli.
+Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua, kunnes asiat saadaan käsiteltyä. Voidaan ottaa rungon lisäksi 1 tai 2 jatkoerää, jos halutaan...
 
 ### Kurssin alustava runko
 
@@ -16,15 +16,11 @@ Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua 2.6. asti, ehkä pari kertaa y
 ||Tehdään reposta oma "forkki" GitHub:ssa, käydään sen eri osa-alueet läpi, kääntäen ja tuupaten samalla pilveen. Tarkistetaan, että homma toimii kaikilla. <br/>+ Tutustutaan Cloud Firestore:n pääsynhallintamekanismiin (Security Rules). |
 |2.|[Sovellus (front end)](FI-2)|
 ||Tutustutaan aplikaation koodiin: Vue.js 3, Vue Router. Cypress-käyttöliittymätestaus.|
-|3.|<strike>Sovellus II</strike>| 
-||<strike>Jäljelle jääneet asiat, esim. Firebase-emulaattori</strike>|
-|4.|Backend I|
-||Firestore, sen Security Rules, testaus ja toimitus pilveen|
-|5.|Backend II|
-||Cloud Functions, sen testaus, toimitus verkkoon; muut jäljelle jääneet asiat|
-|6.|Front-endin tuotantopaketointi ja toimitus|
-||Keskitetyt lokit, suorituskykymittaus, Rollup|
-|7.|Loppusuora: CI/CD|
+|3.|Front-endin tuotantopaketointi ja toimitus|
+||Keskitetyt lokit, suorituskykymittaus, Firebase Console|
+|4.|Backend|
+||Firestore, sen Security Rules, testaus ja toimitus pilveen<br />Cloud Functions, sen testaus, toimitus|
+|5.|Loppusuora: CI/CD|
 ||Toistemme sovelluksiin tutustumista / käyttöä. Testauksen automatisointi; toimituksen automatisointi (Google Build)|
 
 Kukin kerta on 2,5h (18.00 .. ~20.30).
