@@ -16,10 +16,10 @@ Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua, kunnes asiat saadaan käsitel
 ||Tehdään reposta oma "forkki" GitHub:ssa, käydään sen eri osa-alueet läpi, kääntäen ja tuupaten samalla pilveen. Tarkistetaan, että homma toimii kaikilla. <br/>+ Tutustutaan Cloud Firestore:n pääsynhallintamekanismiin (Security Rules). |
 |2.|[Sovellus (front end)](FI-2)|
 ||Tutustutaan aplikaation koodiin: Vue.js 3, Vue Router. Cypress-käyttöliittymätestaus.|
-|3.|Front-endin tuotantopaketointi ja toimitus|
+|3.|[Front-endin tuotantopaketointi ja toimitus](FI-3)|
 ||Keskitetyt lokit, suorituskykymittaus, Firebase Console|
-|4.|Backend|
-||Firestore, sen Security Rules, testaus ja toimitus pilveen<br />Cloud Functions, sen testaus, toimitus|
+|4.|Firebase taustajärjestelmissä|
+||Firestore, sen Security Rules, testaus ja toimitus pilveen<br />Cloud Functions, sen testaus, toimitus, tuotannon seuranta<br />Storage|
 |5.|Loppusuora: CI/CD|
 ||Toistemme sovelluksiin tutustumista / käyttöä. Testauksen automatisointi; toimituksen automatisointi (Google Build)|
 
