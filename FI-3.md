@@ -2,7 +2,7 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
 
 # 3. Tuotantoon vienti ja valvonta (front-end)
 
-<img src="images/wikimedia/Kyl%C3%A4saaren_j%C3%A4tteenpolttolaitos,_valvomo.jpg" width=600 />
+<img src="images/wikimedia/Kylasaaren_jatteenpolttolaitos,_valvomo.jpg" width=600 />
 
 <!-- harmi, ettei nimen 'ä' kelpaa GitHub:lle; ei myöskään '%C3%A4'
 -->
