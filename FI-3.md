@@ -67,7 +67,7 @@ Kyse on siitä, mitä joku *haluaa tietää* sovelluksen toiminnasta. Tämä jok
 Mahdollisia kysymyksiä:
 
 - Montako käyttäjää käyttää sovellusta päivittäin?
-- Miten pitkää sovellusta <strike>keskimäärin</strike> käytetään?
+- Miten pitkään sovellusta käytetään? (jakauma)
 - Montako uutta käyttäjää meillä on, päivittäin?
 - Miten pitkään vietetään osiossa X?
 - ...
@@ -77,11 +77,9 @@ Jostain kysymyksestä voi seurata alakysymyksiä (esim. "Montako kaatumista päi
 Kannattaa välttää:
 
 - turhamaista statistiikkaa ("vanity metrics"). Nämä palvelevat kehittäjän/tiimin/yrityksen egoa, mutta eivät tuo varsinaista tuotannon arvoa. 
-- keskiarvoja. Ne valehtelevat. Mieluummin jakauma koko datasetistä ja siitä *mediaani*, *5. ja 95. "persentiili"*[^1-percentile]
+- keskiarvoja. Ne valehtelevat. Mieluummin jakauma koko datasetistä ja siitä *mediaani* sekä esim. *5. ja 95. "persentiili"* <sub>(engl. percentile)</sub>
 
-[^1-percentile]: Englannin "percentile" lienee käytetympi, kuin suomen kielen vastine.
-
-Kysymyksiä on hyvä aika ajoin vaihdella.
+Kysymyksiä on hyvä aika ajoin vaihdella. Näin ei päädytä optimoimaan tiettyjä asioita ja unohdeta loput.
 
 ![](images/part3/percentiles.png)
 
@@ -93,6 +91,8 @@ Kysymyksiä on hyvä aika ajoin vaihdella.
 >*Keksittekö lisää hyviä kysymyksiä, joihin lokituksella voidaan saada vastaus?*
 
 
+<!-- pois; sovellus ei ollut kunnossa
+
 ## Käytetään sovellusta!
 
 Kurssin pitäjä on laittanut koodiin joitain käyttöä seuraavia komentoja. Käytetään hetki sovellusta (kirjaudu, pyöri sivuilla, avaa projekti jos pääset sellaiseen..).
@@ -100,17 +100,34 @@ Kurssin pitäjä on laittanut koodiin joitain käyttöä seuraavia komentoja. K�
 Katsotaan sitten yhdessä, mitä jälkiä lokeihin jäi...
 
 ><img src="images/summer-essentials-icon-set/essentials/retina/essentials-08@2x.png" width=40 /> *Käytetään sovellusta n. 5 min*
+-->
 
+## Valvomon työkalut
 
 ### Cloud Logging
 
-<font color=red>*tbd. Kurssin pitäjä näyttää Cloud Loggingia*</font>
+Cloud Logging on osa Google Cloud Platform:ia (GCP). Firebase-projektin luotuasi sinulla on jo saman niminen GCP-projekti olemassa.
 
+[GCP Console](https://console.cloud.google.com) > (projekti) > `Logging`:
+
+![](images/part3/cloud-logging-project.png)
+
+![](images/part3/cloud-logging-overview.png)
+
+><img src="images/summer-essentials-icon-set/summer/retina/summer-16@2x.png" width=40 /> *Koetetaan käyttää valvomonäyttöä.*
 
 Ilmaiskäytössä Cloud Logging säilyttää lokeja 30 vrk.
 
 
 ### Firebase Performance Monitoring
+
+[Firebase Console] > (projekti) > `Performance`
+
+<!-- 
+tbd. kun ymmärrän paremmin - ja on lisää dataa näyttää - esimerkkejä, mitä tuolla kannattaa seurata; miten tehdä omia metriikoita
+
+- custom traces!
+-->
 
 <font color=red>*tbd. KESKEN*</font>
 
@@ -165,7 +182,7 @@ Esimerkiksi:
 
 Käyttäjän yksilöinti käyttäjätunnisteesta vaatii pääsyn tietokantaan, joten lokitekstin mahdollinen vuotaminen ei suoraan paljasta esim. hänen sähköpostiosoitettaan. Tässä pitää tasapainoilla, voi riippua myös sovelluksen tyypistä ja käyttäjäkunnasta.
 
-><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=40 /> *Sanotaan, että teet veppisovellusta, jolla myydään jotain. Miten toimisit, jos asiakkaan tilinumero pitäisi liittää virhelokiin? Missä tilanteissa tämä voisi olla järkevää?*
+><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=40 /> *Sanotaan, että teet veppisovellusta, jolla myydään jotain. Miten toimisit, jos asiakkaan tilinumero pitäisi liittää virhelokiin?*
 >
 >*Mitä vaihtoehtoja keksit?*
 
@@ -192,7 +209,7 @@ Muita vaihtoehtoja:
    - 1kk talletusaika
    - 3 kehittäjätunnusta
 
-Sovellusalustan tämä puoli (`central.*` ja `trace`) on toteutettu siten, että ne eivät ole sidoksissa tiettyyn toimijaan, vaan voit vaihtaa lokitusalustaa lennossa, tai käyttää useita rinnakkain. 😌 
+Sovellusalustan tämä puoli (`central.*`,  `trace` ja kaatumisten seuranta) on toteutettu siten, että ne eivät ole sidoksissa tiettyyn toimijaan, vaan voit vaihtaa lokitusalustaa koskematta itse sovellukseen. Voit myös käyttää useita alustoja rinnakkain esim. vertailumielessä. 😌 
 
 
 ## Syvemmälle sukellus 🐚🤿 
