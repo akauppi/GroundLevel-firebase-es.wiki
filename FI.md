@@ -18,8 +18,8 @@ Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua, kunnes asiat saadaan käsitel
 ||Tutustutaan aplikaation koodiin: Vue.js 3, Vue Router. Cypress-käyttöliittymätestaus.|
 |3.|[Front-endin tuotantopaketointi ja toimitus](FI-3)|
 ||Keskitetyt lokit, suorituskykymittaus, Firebase Console|
-|4.|Firebase taustajärjestelmissä|
-||Firestore, sen Security Rules, testaus ja toimitus pilveen<br />Cloud Functions, sen testaus, toimitus, tuotannon seuranta<br />Storage|
+|4.|[Firebase taustajärjestelmissä](FI-4)|
+||Cloud Functions, Firestore ja Cloud Storage; näiden testaus|
 |5.|Loppusuora: CI/CD|
 ||Toistemme sovelluksiin tutustumista / käyttöä. Testauksen automatisointi; toimituksen automatisointi (Google Build)|
 
