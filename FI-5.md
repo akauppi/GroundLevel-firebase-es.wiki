@@ -166,5 +166,4 @@ Firebase:n deployment:iin ei ilmeisesti ole 2FA-autentikointia saatavissa. Outoa
   
 ---
 
-<p align=right>Seuraavaksi: ...</p>
-
+<p align=right>Seuraavaksi: <a href="lopetus.md">Loppusanat</a></p>
