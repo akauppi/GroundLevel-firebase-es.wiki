@@ -37,7 +37,7 @@ Tuote pitää kyllä lupauksensa. Se vain toimii.
 |||
 |---|---|
 |0..2 milj. kutsua/kk|ilmainen|
-|+ milj. kutsua/kk|$ 0,40|
+|+ milj. kutsua/kk|\$ 0,40|
 
 Lisäksi kustannuksia tulee:
 
@@ -202,5 +202,5 @@ Koska Firebase:n emulaattorit toistavat pilviympäristön paikallisesti, voidaan
   
 ---
 
-<p align=right>Seuraavaksi: <aa href="FI-5">5 CI/CD</aa></p>
+<p align=right>Seuraavaksi: <a href="FI-5">5 CI - vähittäinen integraatio</a></p>
 
