@@ -1,11 +1,10 @@
-Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 -
+Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 - 26.5.2021
 
 # 5. CI - Vähittäinen integraatio
 
-<img src="images/picklebums/lego1.jpg" width=500 />
+<img src="images/wikimedia/Lego_Building.jpg" width=500 />
 
-*<small>Kuva: <a href="https://picklebums.com/toys-we-love-lego/">Picklebums</a>, 2009</small>*
-
+*<small>Kuva: <a href="https://commons.wikimedia.org/wiki/File:Lego_Building.JPG">Wikimedia</a>, Gallery of Modern Art, Brisbane, 2011, by Annaw11 (CC BY 3.0)</small>*
 
 >**Jatkuva integraatio** (engl. *continuous integration*) on ohjelmistotuotannon menetelmä useiden tekijöiden lähdekoodimuutoksien yhdistämiseen yhteen ohjelmistoprojektiin. Menetelmä esiintyy DevOps-kehityksen yhteydessä, jossa automatisoidut toiminnot varmistavat koodin oikeellisuuden. 
 >Menetelmän tavoitteena on löytää ohjelmointivirheet nopeammin, parantaa ohjelmiston laatua ja lyhentää aikajaksoa päivityksen tarkistamiseen ja julkaisemiseen.
@@ -18,15 +17,19 @@ Tänään:
 
 - asetamme yhden CI-putken kuntoon (GitHub ja Cloud Build)
 - keskustelemme tällaisen tarpeellisuudesta
-- keskustelemme, miten aiemman web-projektin CI pitäisi hoitaa / mitä hyötyjä, haittoja jne.
+- keskustelemme, miten laajemman web-projektin CI pitäisi hoitaa / mitä hyötyjä, haittoja jne.
 
 - katsomme taaksepäin, saaden kokonaiskuvaa web-kehityksestä 2021.
 
 
 
+## CI näyttää tältä
 
+>![](images/part5/ci-history.png)
 
-
+<!-- Esittäjälle:
+avaa samppelisaitti livenä
+-->
 
 
 ## Mitä CI:llä haetaan?
@@ -41,7 +44,8 @@ CI:llä voidaan toteuttaa *mitä vain* toimenpiteitä. Triggerinä voi olla:
 - PR:n teko (tai muutoksia siihen) tiettyä haaraa kohtaan (pull request) 
 - ajan kuluminen (scheduled)
 - manuaalinen ajo
-- ..PubSub message, Webhook event
+- ...
+- PubSub, Webhook event
 
 Nämä mahdollistavat kaikenmoisia työketjuja (workflow) ja CI:n teko onkin aika käsipeliä.
 
@@ -52,10 +56,12 @@ Nämä mahdollistavat kaikenmoisia työketjuja (workflow) ja CI:n teko onkin aik
 ### Jälleen filosofiaa!? 😛
 
 - "Pidetään potilas hengissä"
-- pieniä muutoksia
+- pieniä muutoksia <sub>["small moves, Ellie"](https://y.yarn.co/8cc13a57-1689-45bf-a36f-f81e6ff5069e_text.gif)</sub>
 - mahdollisuus palata nopeasti aiempaan
 
-Paloittelee riskit pienemmiksi kuin "release"-tyylisessä kehityksessä (esim. videopelit!) <sub>[Cyberpunk 2077 Timeline: What Went Wrong?](https://screenrant.com/cyberpunk-2077-problems-cdpr-timeline-delay-crunch-bugs/) (jouluk. 2020)</small>
+Paloittelee riskit pienemmiksi.
+
+Näyttää *kaikille, koko ajan, todellisen tilanteen* (jos yhdistettynä testaukseen..).
 
 ><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=40 /> *Mitä ketterä vs. hidas prosessi -esimerkkejä tunnet? Onko hitaassa prosessissa hyötyjä?  Voisiko CI-työkaluja käyttää myös siinä?*
 
@@ -87,7 +93,7 @@ Asetetaan CI-työketju [`firebase-jest-testing`](https://github.com/akauppi/fire
 
 Haluamme ajaa `npm test` kun repoon tulee uusi, `master`-haaraan menossa oleva PR.
 
->CI:llä voi tehdä myös esim. tuotantoonlaittoa Firebaseen. Tällöin sille pitää antaa lisäoikeuksia ("service account"-avain), joita nyt emme tarvitse, koska kyseessä on testaus, jonka voisimme ajaa myös omalla koneellaamme.
+>CI:llä voi tehdä myös esim. tuotantoonlaittoa Firebaseen. Tällöin sille pitää antaa lisäoikeuksia ("service account"-avain), joita nyt emme tarvitse, koska kyseessä on vain testaus, jonka voisimme yhtä hyvin ajaa myös omalla koneellaamme.
 
 ### Tarvitaan 
 
@@ -101,10 +107,10 @@ $ cd firebase-jest-testing
 
 <!-- tbd. käännä ja täydennä! -->
 
-### GitHub: Enable App triggers
+### GitHub: App triggers enablointi
 
-- In [GitHub Marketplace](https://github.com/marketplace), enable the "Google Cloud Build" application
-- Add your GitHub repo to the Cloud Build app
+- [GitHub Marketplace](https://github.com/marketplace) > "Google Cloud Build" aplikaatio
+- ...
 
 ### Cloud Build: Trigger
 
@@ -115,7 +121,6 @@ $ cd firebase-jest-testing
 - Tehdään jokin PR
 - Mitä GitHub:ssa näkyy?
 - Käynnistyykö CI-ketju?
-
 
 *Ei toimi, koska sillä ei ole pääsyä `firebase-ci-builder`:iin*
 
@@ -139,12 +144,14 @@ Firebase-emulaattorien ajamiseen ei ole tarjolla hyvää, julkisesti tarjolla ol
 
 CI-työpolun toimimaan laitto ei ole ihan yksinkertaista. Vaikka perusteet ovat samat, se myös eroaa käytännössä paljonkin eri toimijoiden välillä.
 
-Tässä haluttiin käyttää Cloud Build:ia, koska se sopii muuten hyvin kyseiseen projektiin. Myös GitHub ihan itsessään sisältää CI:n ja pienelle projektille sen käyttöönotto on luultavasti suoraviivaisempaa.
+Tässä haluttiin käyttää Cloud Build:ia, koska se sopii muuten kyseiseen projektiin. Myös GitHub ihan itsessään sisältää CI:n ja pienelle projektille sen käyttöönotto on luultavasti suoraviivaisempaa.
 
-><img src="images/summer-essentials-icon-set/summer/retina/summer-20@2x.png" width=40 /> *Yksi yllättävä yksityiskohta oli, että `git push origin/master` hyväksyttäminen CI:llä ei Cloud Build:iä käytettäessä onnistu. Pohditaanpa, miksi..?*
+><img src="images/summer-essentials-icon-set/summer/retina/summer-25@2x.png" width=40 /> *Yksi yllättävä yksityiskohta oli, että `git push origin/master` hyväksyttäminen CI:llä ei Cloud Build:iä käytettäessä onnistu. Pohditaanpa, miksi..?*
 
 
 CI ei ole välttämätön osa projektia, mutta suositeltava. Kun sen on kerran laittanut pystyyn, muokkaaminen ja laajentaminen on suhteellisen helppoa.
+
+Toisaalta CI on vähän kuin lemmikki - sitä ei tule ottaa, koska muillakin on...
 
 ---
 
@@ -160,10 +167,7 @@ CI/CD:llä voidaan poistaa tarve antaa (kaikille) kehittäjille tuotannon avaime
 2. mahdollisuus tietovuotoihin vähenee
    - yksittäisen kehittäjän koneella on vain hänen tunnistautumisensa GitHubiin (ja sen voi tehdä 2FA:lla turvalliseksi), joten jos kone varastetaan tai sen tiedot vuotavat, vahinko voidaan rajata nopeammin
 
-<!--
-Firebase:n deployment:iin ei ilmeisesti ole 2FA-autentikointia saatavissa. Outoa. Pitäisi olla. npm:llä on.
--->
-  
+ 
 ---
 
 <p align=right>Seuraavaksi: <a href="lopetus.md">Loppusanat</a></p>

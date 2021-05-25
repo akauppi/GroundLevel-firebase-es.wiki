@@ -32,13 +32,13 @@ Ylipäänsä *foorumi* siihen, mitä sovelluksella tehdään, mitä virheitä on
 
 ![](images/overview-with-sofa.png)
 
-
-Ehdokkaita:
+<!--
+Ehdokkaita: 
 
 - GitHub Issues ja Discussions
 - Discord
 - Google Play Store
-
+-->
 
 *Tämä voi olla kokonainen osio 6 joskus myöhemmin.*
 
