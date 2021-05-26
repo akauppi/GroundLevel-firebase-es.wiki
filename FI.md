@@ -20,7 +20,9 @@ Kurssi on tarkoitus aloittaa 21.4. (ke) ja jatkua, kunnes asiat saadaan käsitel
 ||Keskitetyt lokit, suorituskykymittaus, Firebase Console|
 |4.|[Firebase taustajärjestelmissä](FI-4)|
 ||Cloud Functions, Firestore ja Cloud Storage; näiden testaus|
-|5.|Loppusuora: CI/CD|
-||Toistemme sovelluksiin tutustumista / käyttöä. Testauksen automatisointi; toimituksen automatisointi (Google Build)|
+|5.|[Loppusuora: CI/CD](FI-5)|
+||Testauksen automatisointi; toimituksen automatisointi (Google Build)|
 
-Kukin kerta on 2,5h (18.00 .. ~20.30).
+Kukin kerta on 2,5h (18.00 .. ~20.30). 
+
+*Kurssilla 2021 ei tehty omia sovelluksia. Jos joku on sellaisia tehnyt, niistä voidaan ottaa mallia / tutkia niiden tilannetta kurssikertojen yhteydessä.*
