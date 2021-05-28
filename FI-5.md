@@ -2,9 +2,9 @@ Hacklab Helsinki `#web-kehitys` kurssi 21.4.2021 - 26.5.2021
 
 # 5. CI - Vähittäinen integraatio
 
-<img src="images/wikimedia/Lego_Building.jpg" width=500 />
+<img src="images/wikimedia/Lego_Building.JPG" width=500 />
 
-*<small>Kuva: <a href="https://commons.wikimedia.org/wiki/File:Lego_Building.JPG">Wikimedia</a>, Gallery of Modern Art, Brisbane, 2011, by Annaw11 (CC BY 3.0)</small>*
+*<small>Kuva: <a href="https://commons.wikimedia.org/wiki/File:Lego_Building.JPG">Wikimedia</a>, Gallery of Modern Art, Brisbane, 2011, CC-BY 3.0</small>*
 
 >**Jatkuva integraatio** (engl. *continuous integration*) on ohjelmistotuotannon menetelmä useiden tekijöiden lähdekoodimuutoksien yhdistämiseen yhteen ohjelmistoprojektiin. Menetelmä esiintyy DevOps-kehityksen yhteydessä, jossa automatisoidut toiminnot varmistavat koodin oikeellisuuden. 
 >Menetelmän tavoitteena on löytää ohjelmointivirheet nopeammin, parantaa ohjelmiston laatua ja lyhentää aikajaksoa päivityksen tarkistamiseen ja julkaisemiseen.
@@ -269,4 +269,4 @@ CI/CD:llä voidaan poistaa tarve antaa (kaikille) kehittäjille tuotannon avaime
    - yksittäisen kehittäjän koneella on vain hänen tunnistautumisensa GitHubiin (ja sen voi tehdä 2FA:lla turvalliseksi), joten jos kone varastetaan tai sen tiedot vuotavat, vahinko voidaan rajata nopeammin
 
 
-<p align=right>Seuraavaksi: <a href="FI-lopetus.md">Loppusanat</a></p>
+<p align=right>Seuraavaksi: <a href="FI-lopetus">Loppusanat</a></p>

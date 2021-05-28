@@ -18,9 +18,6 @@ Tässä sellainen nyt olisi. Yksi mahdollinen.
 <br />
 <br />
 <br />
-<br />
-<br />
-
 
 
 
@@ -42,3 +39,11 @@ Ehdokkaita:
 
 *Tämä voi olla kokonainen osio 6 joskus myöhemmin.*
 
+
+<!--
+Palaute 1.kurssilaisilta:
+
+- tämä kuva voisi olla kurssin alussa, kokonaiskuvana
+- mahdollisia lisiä:
+   - integraatio muihin järjestelmiin (Cloud Functionin ja/tai Firestoren kautta); tätä voisi käyttää myös esim. sulautettuihin järjestelmiin liittymiseen
+-->
