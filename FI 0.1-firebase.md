@@ -116,7 +116,7 @@ Tulemme käyttämään Firebase:stä ainakin Cloud Firestore:a (tietokanta) ja a
 
 - Firebase-konsoli > `Build` > `Firestore` > `Create database`
 
-   ![](images/part0/firestore-aaa.png)
+   ![](images/part0/firestore-mode.png)
 
    Jätä valinta `Start in production mode` päälle. Sillä ei ole väliä, koska pian korvaamme suojaussäännöt repon sisältämillä. Paina `Next`.
    
